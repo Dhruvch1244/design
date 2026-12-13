@@ -36,25 +36,33 @@ function subscribe(callback: () => void) {
 }
 
 function getSnapshot() {
-  return document.documentElement.getAttribute("data-voice") ?? "glass-dark-cyan";
+  return (
+    document.documentElement.getAttribute("data-voice") ?? "glass-dark-cyan"
+  );
 }
 
 function getServerSnapshot() {
   return "glass-dark-cyan";
 }
 
-export function VoicePicker({ className }: { className?: string }) {
-  const active = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
-
-  function select(id: string) {
-    if (id === "glass-dark-cyan") {
-      document.documentElement.removeAttribute("data-voice");
-      localStorage.removeItem("voice");
-    } else {
-      document.documentElement.setAttribute("data-voice", id);
-      localStorage.setItem("voice", id);
-    }
+/** Applies a voice site-wide and remembers it (also used by the hero's pole star). */
+export function selectVoice(id: string) {
+  if (id === "glass-dark-cyan") {
+    document.documentElement.removeAttribute("data-voice");
+    localStorage.removeItem("voice");
+  } else {
+    document.documentElement.setAttribute("data-voice", id);
+    localStorage.setItem("voice", id);
   }
+}
+
+export function useActiveVoice() {
+  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+}
+
+export function VoicePicker({ className }: { className?: string }) {
+  const active = useActiveVoice();
+  const select = selectVoice;
 
   return (
     <select
