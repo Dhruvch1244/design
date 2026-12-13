@@ -1739,3 +1739,144 @@ pre:not(.whitespace-pre-wrap) {
   -webkit-mask-image: linear-gradient(to right, black calc(100% - 28px), transparent);
   mask-image: linear-gradient(to right, black calc(100% - 28px), transparent);
 }
+
+/*
+ * ---------- Effects layer (components/fx/*) ----------
+ * Aurora: the raw-WebGL backdrop. It sits right after .mesh-gradient with
+ * the same z-index, so DOM order paints it on top; it is opaque, so once it
+ * has drawn a frame the mesh underneath is only the no-WebGL fallback.
+ * Fades in on its first frame so there is no flash of black.
+ */
+.aurora-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 900ms ease-out;
+}
+.aurora-canvas[data-ready] {
+  opacity: 1;
+}
+
+/* The hero's pole star canvas: square, drag to spin, vertical scroll still works on touch. */
+.pole-star {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+}
+.pole-star__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+/*
+ * The one neon headline per view: an animated gradient across the accent,
+ * violet and magenta, with a soft glow in the dark theme only (a glow on a
+ * cream page reads as a smudge).
+ */
+.neon-headline {
+  background: linear-gradient(100deg, var(--accent), var(--violet) 45%, var(--magenta) 70%, var(--accent));
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: neon-pan 9s ease-in-out infinite alternate;
+}
+:root:not([data-theme="light"]) .neon-headline {
+  filter: drop-shadow(0 0 18px color-mix(in srgb, var(--glow-violet) 45%, transparent));
+}
+@keyframes neon-pan {
+  to {
+    background-position: 100% 0;
+  }
+}
+
+/*
+ * Holo cards (components/fx/holo.tsx): 3D tilt from --rx/--ry, a glare that
+ * follows the pointer, and a rotating rainbow edge drawn as a masked conic
+ * ring. --edge-a is registered so the conic angle itself can animate.
+ */
+@property --edge-a {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.holo {
+  position: relative;
+  height: 100%;
+  border-radius: var(--radius-3xl);
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 500ms var(--ease-fluid, cubic-bezier(0.16, 1, 0.3, 1)), box-shadow 500ms ease;
+}
+.holo[data-active] {
+  transition-duration: 120ms, 500ms;
+  box-shadow: 0 24px 60px -24px color-mix(in srgb, var(--glow-violet) 55%, transparent);
+}
+.holo::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 2;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: conic-gradient(
+    from var(--edge-a),
+    var(--glow-accent-color),
+    var(--glow-violet),
+    var(--glow-magenta),
+    var(--glow-warm),
+    var(--glow-accent-color)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.28;
+  pointer-events: none;
+  transition: opacity 500ms ease;
+  animation: edge-spin 6s linear infinite;
+}
+.holo[data-active]::before {
+  opacity: 1;
+}
+.holo__glare {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    420px circle at var(--gx, 50%) var(--gy, 0%),
+    color-mix(in srgb, white 16%, transparent),
+    transparent 60%
+  );
+  opacity: 0;
+  mix-blend-mode: overlay;
+  transition: opacity 400ms ease;
+}
+.holo[data-active] .holo__glare {
+  opacity: 1;
+}
+@keyframes edge-spin {
+  to {
+    --edge-a: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neon-headline,
+  .holo::before {
+    animation: none;
+  }
+  .holo {
+    transform: none;
+  }
+}

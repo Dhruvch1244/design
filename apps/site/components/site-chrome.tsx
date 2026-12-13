@@ -6,6 +6,7 @@ import { Nav } from "@/components/nav";
 import { Mark } from "@/components/brand/mark";
 import { CommandPalette } from "@/components/command-palette";
 import { Starfield } from "@/components/starfield";
+import { Aurora } from "@/components/fx/aurora";
 import { RemixPanel } from "@/components/remix-panel";
 
 const FOOTER_LINKS = [
@@ -49,6 +50,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
         Skip to content
       </a>
       <div className="mesh-gradient" />
+      <Aurora />
       <Starfield />
       <div className="grain-overlay" />
       <Nav />
@@ -60,7 +62,9 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
         <div className="mx-auto flex max-w-5xl flex-col gap-6 px-6 py-12 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-2">
             <Mark className="h-4 w-4 text-accent" />
-            <span className="font-display text-lg tracking-wide">DHRUV CHOUDHARY</span>
+            <span className="font-display text-lg tracking-wide">
+              DHRUV CHOUDHARY
+            </span>
             <span className="text-xs text-muted-foreground">
               — built in the open, one shipped decision at a time.
             </span>
