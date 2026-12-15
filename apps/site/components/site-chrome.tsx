@@ -15,6 +15,7 @@ const FOOTER_LINKS = [
   { href: "/components", label: "Components" },
   { href: "/examples", label: "Examples" },
   { href: "/theming", label: "Theming" },
+  { href: "/lessons", label: "Lessons" },
   { href: "/showcase", label: "Showcase" },
   { href: "/skill", label: "Skill" },
   { href: "/changelog", label: "Changelog" },

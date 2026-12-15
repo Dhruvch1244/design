@@ -15,6 +15,7 @@ const NAV_LINKS = [
   { href: "/components", label: "Components" },
   { href: "/examples", label: "Examples" },
   { href: "/theming", label: "Theming" },
+  { href: "/lessons", label: "Lessons" },
   { href: "/best-practices", label: "Best Practices" },
   { href: "/philosophy", label: "Philosophy" },
 ];

@@ -16,6 +16,7 @@ const ROUTES = [
   "/examples/",
   "/theming/",
   "/skill/",
+  "/lessons/",
   "/best-practices/",
   "/changelog/",
 ];
