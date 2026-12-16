@@ -1880,3 +1880,133 @@ pre:not(.whitespace-pre-wrap) {
     transform: none;
   }
 }
+
+/* ---------- Design lessons (/lessons) ---------- */
+.compare {
+  touch-action: pan-y;
+}
+.compare__layer {
+  pointer-events: none;
+}
+.compare__tag {
+  position: absolute;
+  top: 0.75rem;
+  z-index: 3;
+  border-radius: 999px;
+  background: rgb(7 8 12 / 0.62);
+  padding: 0.2rem 0.6rem;
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #f2f4f8;
+  pointer-events: none;
+}
+.compare__tag.text-accent {
+  color: var(--glow-accent-color);
+}
+.compare__divider {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+.compare__line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: linear-gradient(in oklch, var(--glow-accent-color), var(--glow-violet), var(--glow-magenta));
+  box-shadow: 0 0 16px color-mix(in srgb, var(--glow-accent-color) 70%, transparent);
+}
+.compare__knob {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  transform: translate(-50%, -50%);
+  background: #0b0c10;
+  color: var(--glow-accent-color);
+  border: 1px solid color-mix(in srgb, var(--glow-accent-color) 60%, transparent);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--glow-accent-color) 45%, transparent);
+}
+.compare__range {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+.compare__range:focus-visible ~ .compare__divider .compare__knob,
+.compare:has(.compare__range:focus-visible) .compare__knob {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* The big lesson numerals: outlined, filled with the gradient on hover of the lesson. */
+.lesson-num {
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--ink) 45%, transparent);
+  transition: color 400ms ease;
+}
+li:hover > * .lesson-num,
+li:focus-within .lesson-num {
+  color: var(--accent);
+  -webkit-text-stroke-color: transparent;
+}
+
+/* The lane is the size container, so the ball can travel exactly its width. */
+.lesson-lane {
+  container-type: inline-size;
+}
+.lesson-ball {
+  animation-name: lesson-slide;
+  animation-fill-mode: both;
+}
+@keyframes lesson-slide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(100cqw - 3.5rem));
+  }
+}
+
+/* Reading progress for the long lessons page: a scroll-driven bar where supported, nothing otherwise. */
+.lessons-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  height: 3px;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg in oklch, var(--glow-accent-color), var(--glow-violet), var(--glow-magenta));
+}
+@supports (animation-timeline: scroll()) {
+  .lessons-progress {
+    animation: lessons-progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@keyframes lessons-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lesson-ball {
+    animation-duration: 1ms !important;
+  }
+}

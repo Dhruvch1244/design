@@ -24,6 +24,7 @@ const PAGES = [
   { href: "/components", label: "Components" },
   { href: "/examples", label: "Examples" },
   { href: "/theming", label: "Theming" },
+  { href: "/lessons", label: "Design Lessons" },
 ];
 
 /**
