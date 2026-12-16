@@ -77,6 +77,15 @@ rules below.
     (bars, counts, meters) are computed from real fields, never invented.
     See `reference/worlds.md`.
 
+## And the craft rules
+
+The ten pillars govern code. `reference/visual-craft.md` (from
+`philosophy/visual-craft.md`) adds twelve rules for how the result looks:
+OKLCH gradients, grain, hierarchy, proximity, layered tinted shadows, light
+for dark elevation, measure, tracking by size, ease-out motion, concentric
+corners, optical alignment, no grey text on colour. They are defaults inside
+every voice; an agent breaks one only where its own file says so.
+
 ## What these produce together
 
 Fast under real load (measured, not assumed), never surprises the user by
@@ -93,5 +102,7 @@ admits where reality has drifted from an earlier plan.
 - `philosophy/code-style.md` — pillars #6–8 as line-level conventions.
 - `philosophy/worlds.md` — pillar #10, with the metaphor map and the
   overlay-portal lesson.
+- `philosophy/visual-craft.md` — the twelve craft rules, each with where the
+  reference site follows it and a live demo on `/lessons`.
 - `philosophy/anti-patterns.md` — every anti-pattern named above, collected
   for quick lookup with its failure mode spelled out.

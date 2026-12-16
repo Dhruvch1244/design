@@ -52,7 +52,9 @@
      full saturation regardless of theme — see [data-accent="..."] below. */
   --glow-accent-color: var(--glow-cyan);
 
-  --glass: #07080c99;
+  /* A step lighter than --void, not darker: on a dark page elevation reads
+     as light (craft rule "dark-elevation", lib/craft.ts). */
+  --glass: #10131ca8;
   --glass-strong: #0d0f16e0;
   --star-color: var(--ink);
 
@@ -82,8 +84,20 @@
 
   --glow-accent: 0 0 0 1px color-mix(in srgb, var(--accent) 25%, transparent),
     0 8px 40px -8px color-mix(in srgb, var(--accent) 35%, transparent);
-  --shadow-ambient-raw: 0 1px 0 color-mix(in srgb, white 4%, transparent) inset,
-    0 24px 48px -16px color-mix(in srgb, black 60%, transparent);
+  /* Four layers, tinted toward the void instead of black: a contact shadow,
+     two falloffs, and a faint violet bloom far out. One big black blur read
+     as a smudge (craft rule "layered-shadows"). The inset hairline is the
+     dark-theme lift. */
+  --shadow-ambient-raw: 0 1px 0 color-mix(in oklch, white 7%, transparent) inset,
+    0 1px 2px rgb(2 3 10 / 0.5), 0 4px 10px -2px rgb(2 3 10 / 0.35),
+    0 16px 32px -12px rgb(2 3 10 / 0.5),
+    0 40px 80px -32px color-mix(in oklch, var(--glow-violet) 22%, transparent);
+
+  /* Frame's corner and padding, published so nested surfaces can be
+     concentric: inner radius = outer radius - padding (craft rule
+     "concentric-radius", the .nest utility below). */
+  --frame-r: calc(2rem * var(--radius-scale));
+  --frame-p: 1.5rem;
 
   /*
    * A single multiplier, not a token per size — components/remix-panel.tsx
@@ -178,8 +192,10 @@
   --destructive: #c81e46;
 
   --ring: color-mix(in srgb, var(--accent) 45%, transparent);
-  --shadow-ambient-raw: 0 1px 0 white inset,
-    0 24px 48px -16px color-mix(in srgb, black 12%, transparent);
+  /* Same four layers, tinted warm-brown toward the cream page. */
+  --shadow-ambient-raw: 0 1px 0 white inset, 0 1px 2px rgb(60 44 24 / 0.06),
+    0 4px 10px -2px rgb(60 44 24 / 0.06), 0 16px 32px -12px rgb(60 44 24 / 0.1),
+    0 40px 80px -32px rgb(60 44 24 / 0.14);
 }
 
 /*
@@ -1500,11 +1516,11 @@ body:has([data-showcase="voltgate"]) {
   z-index: 0;
   pointer-events: none;
   background-image:
-    radial-gradient(38% 38% at 15% 20%, color-mix(in srgb, var(--glow-cyan) 55%, transparent), transparent 70%),
-    radial-gradient(42% 42% at 85% 15%, color-mix(in srgb, var(--glow-violet) 50%, transparent), transparent 70%),
-    radial-gradient(40% 40% at 90% 85%, color-mix(in srgb, var(--glow-magenta) 45%, transparent), transparent 70%),
-    radial-gradient(36% 36% at 10% 90%, color-mix(in srgb, var(--glow-warm) 45%, transparent), transparent 70%),
-    radial-gradient(50% 50% at 50% 50%, color-mix(in srgb, var(--glow-accent-color) 25%, transparent), transparent 65%);
+    radial-gradient(38% 38% at 15% 20% in oklch, color-mix(in oklch, var(--glow-cyan) 55%, transparent), transparent 70%),
+    radial-gradient(42% 42% at 85% 15% in oklch, color-mix(in oklch, var(--glow-violet) 50%, transparent), transparent 70%),
+    radial-gradient(40% 40% at 90% 85% in oklch, color-mix(in oklch, var(--glow-magenta) 45%, transparent), transparent 70%),
+    radial-gradient(36% 36% at 10% 90% in oklch, color-mix(in oklch, var(--glow-warm) 45%, transparent), transparent 70%),
+    radial-gradient(50% 50% at 50% 50% in oklch, color-mix(in oklch, var(--glow-accent-color) 25%, transparent), transparent 65%);
   background-size: 130% 130%;
   background-repeat: no-repeat;
   opacity: 0.35;
@@ -1543,31 +1559,31 @@ body:has([data-showcase="voltgate"]) {
  */
 [data-glow-variant="b"] .mesh-gradient {
   background-image:
-    radial-gradient(46% 46% at 25% 15%, color-mix(in srgb, var(--glow-violet) 55%, transparent), transparent 72%),
-    radial-gradient(44% 44% at 78% 20%, color-mix(in srgb, var(--glow-magenta) 50%, transparent), transparent 72%),
-    radial-gradient(34% 34% at 60% 92%, color-mix(in srgb, var(--glow-cyan) 45%, transparent), transparent 68%);
+    radial-gradient(46% 46% at 25% 15% in oklch, color-mix(in oklch, var(--glow-violet) 55%, transparent), transparent 72%),
+    radial-gradient(44% 44% at 78% 20% in oklch, color-mix(in oklch, var(--glow-magenta) 50%, transparent), transparent 72%),
+    radial-gradient(34% 34% at 60% 92% in oklch, color-mix(in oklch, var(--glow-cyan) 45%, transparent), transparent 68%);
 }
 
 [data-glow-variant="c"] .mesh-gradient {
   background-image:
-    radial-gradient(48% 48% at 88% 12%, color-mix(in srgb, var(--glow-cyan) 55%, transparent), transparent 70%),
-    radial-gradient(46% 46% at 8% 88%, color-mix(in srgb, var(--glow-warm) 50%, transparent), transparent 70%),
-    radial-gradient(30% 30% at 50% 45%, color-mix(in srgb, var(--glow-magenta) 35%, transparent), transparent 65%);
+    radial-gradient(48% 48% at 88% 12% in oklch, color-mix(in oklch, var(--glow-cyan) 55%, transparent), transparent 70%),
+    radial-gradient(46% 46% at 8% 88% in oklch, color-mix(in oklch, var(--glow-warm) 50%, transparent), transparent 70%),
+    radial-gradient(30% 30% at 50% 45% in oklch, color-mix(in oklch, var(--glow-magenta) 35%, transparent), transparent 65%);
 }
 
 [data-glow-variant="d"] .mesh-gradient {
   background-image:
-    radial-gradient(50% 50% at 50% 18%, color-mix(in srgb, var(--glow-accent-color) 50%, transparent), transparent 72%),
-    radial-gradient(32% 32% at 10% 75%, color-mix(in srgb, var(--glow-cyan) 40%, transparent), transparent 68%),
-    radial-gradient(32% 32% at 92% 80%, color-mix(in srgb, var(--glow-violet) 40%, transparent), transparent 68%);
+    radial-gradient(50% 50% at 50% 18% in oklch, color-mix(in oklch, var(--glow-accent-color) 50%, transparent), transparent 72%),
+    radial-gradient(32% 32% at 10% 75% in oklch, color-mix(in oklch, var(--glow-cyan) 40%, transparent), transparent 68%),
+    radial-gradient(32% 32% at 92% 80% in oklch, color-mix(in oklch, var(--glow-violet) 40%, transparent), transparent 68%);
 }
 
 [data-glow-variant="e"] .mesh-gradient {
   background-image:
-    radial-gradient(40% 40% at 82% 22%, color-mix(in srgb, var(--glow-cyan) 55%, transparent), transparent 70%),
-    radial-gradient(36% 36% at 95% 45%, color-mix(in srgb, var(--glow-violet) 50%, transparent), transparent 70%),
-    radial-gradient(32% 32% at 75% 5%, color-mix(in srgb, var(--glow-magenta) 45%, transparent), transparent 68%),
-    radial-gradient(24% 24% at 15% 90%, color-mix(in srgb, var(--glow-warm) 40%, transparent), transparent 65%);
+    radial-gradient(40% 40% at 82% 22% in oklch, color-mix(in oklch, var(--glow-cyan) 55%, transparent), transparent 70%),
+    radial-gradient(36% 36% at 95% 45% in oklch, color-mix(in oklch, var(--glow-violet) 50%, transparent), transparent 70%),
+    radial-gradient(32% 32% at 75% 5% in oklch, color-mix(in oklch, var(--glow-magenta) 45%, transparent), transparent 68%),
+    radial-gradient(24% 24% at 15% 90% in oklch, color-mix(in oklch, var(--glow-warm) 40%, transparent), transparent 65%);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1696,13 +1712,13 @@ body:has([data-showcase="voltgate"]) {
   inset: 0;
   z-index: 30;
   pointer-events: none;
-  opacity: 0.035;
+  opacity: 0.07;
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
 }
 
 [data-theme="light"] .grain-overlay {
-  opacity: 0.02;
+  opacity: 0.035;
 }
 
 /* Scroll-linked reading progress bar for the philosophy prose pages. Pure
@@ -1781,7 +1797,7 @@ pre:not(.whitespace-pre-wrap) {
  * cream page reads as a smudge).
  */
 .neon-headline {
-  background: linear-gradient(100deg, var(--accent), var(--violet) 45%, var(--magenta) 70%, var(--accent));
+  background: linear-gradient(100deg in oklch, var(--accent), var(--violet) 45%, var(--magenta) 70%, var(--accent));
   background-size: 220% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -1810,10 +1826,10 @@ pre:not(.whitespace-pre-wrap) {
 .holo {
   position: relative;
   height: 100%;
-  border-radius: var(--radius-3xl);
+  border-radius: var(--frame-r);
   transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
   transform-style: preserve-3d;
-  transition: transform 500ms var(--ease-fluid, cubic-bezier(0.16, 1, 0.3, 1)), box-shadow 500ms ease;
+  transition: transform 500ms var(--ease-fluid), box-shadow 500ms var(--ease-fluid);
 }
 .holo[data-active] {
   transition-duration: 120ms, 500ms;
@@ -1827,7 +1843,7 @@ pre:not(.whitespace-pre-wrap) {
   border-radius: inherit;
   padding: 1.5px;
   background: conic-gradient(
-    from var(--edge-a),
+    from var(--edge-a) in oklch,
     var(--glow-accent-color),
     var(--glow-violet),
     var(--glow-magenta),
@@ -1841,7 +1857,7 @@ pre:not(.whitespace-pre-wrap) {
   mask-composite: exclude;
   opacity: 0.28;
   pointer-events: none;
-  transition: opacity 500ms ease;
+  transition: opacity 500ms var(--ease-fluid);
   animation: edge-spin 6s linear infinite;
 }
 .holo[data-active]::before {
@@ -1860,7 +1876,7 @@ pre:not(.whitespace-pre-wrap) {
   );
   opacity: 0;
   mix-blend-mode: overlay;
-  transition: opacity 400ms ease;
+  transition: opacity 400ms var(--ease-fluid);
 }
 .holo[data-active] .holo__glare {
   opacity: 1;
@@ -2008,5 +2024,32 @@ li:focus-within .lesson-num {
 @media (prefers-reduced-motion: reduce) {
   .lesson-ball {
     animation-duration: 1ms !important;
+  }
+}
+
+/* ---------- Visual craft utilities (philosophy/visual-craft.md) ---------- */
+@layer utilities {
+  /* Rule "measure": a readable line, scaled to the font. */
+  .measure {
+    max-width: 62ch;
+    line-height: 1.65;
+    text-wrap: pretty;
+  }
+  /* Rule "big-type-tracking": display sizes are pulled in. Bebas is already
+     condensed, so it only needs a hair; wide tracking at 7xl read as loose. */
+  .display-tight {
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+  }
+  /* Mono caps are already wide-set, so they need less than a sans would. */
+  .label-caps {
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  /* Rule "concentric-radius": a surface nested in a Frame derives its
+     corner from the Frame's, with a small floor so it never goes square. */
+  .nest {
+    border-radius: max(calc(var(--frame-r) - var(--frame-p)), calc(0.375rem * var(--radius-scale)));
   }
 }

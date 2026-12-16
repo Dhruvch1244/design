@@ -10,6 +10,7 @@ const ROUTES = [
   "/philosophy/",
   "/philosophy/architecture/",
   "/philosophy/worlds/",
+  "/philosophy/visual-craft/",
   "/case-studies/",
   "/case-studies/lyric-viewer/",
   "/components/",

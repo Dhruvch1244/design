@@ -35,7 +35,8 @@ skills/dsgn/
     philosophy-summary.md       # condensed from philosophy/AGENTS.md
     component-registry.md       # real components + variants from packages/registry
     tokens.md                   # the real CSS token system from apps/site/app/globals.css
-    workflow-checklist.md       # 5 workflow facets every style agent applies
+    workflow-checklist.md       # 6 workflow facets every style agent applies
+    visual-craft.md             # the 12 craft rules (OKLCH, grain, shadows, type…)
     worlds.md                   # building one content model in several worlds
 ```
 
