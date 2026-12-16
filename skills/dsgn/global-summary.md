@@ -71,6 +71,17 @@ genuinely unclear — then stop and wait for confirmation before installing
 anything. A correction here is the step working, not friction to route
 around.
 
+## The craft pass — twelve rules for how it looks
+
+Defaults inside every voice (a voice breaks one only where its own rules say
+so); full table in `reference/visual-craft.md`, live demos at /lessons:
+gradients interpolate `in oklch`; grain over big gradients; no grey text on
+colour; one loud thing per section (one filled CTA); tight within groups,
+generous between them; 3-4 layered tinted shadows; on dark, lift surfaces
+with lightness and a 1px highlight; body text ≤ 75ch at 1.5-1.7 leading;
+display type tracked in, small caps tracked out; ease-out in 200-450ms;
+concentric nested corners; optically centred icons.
+
 ## Verify before calling it done
 
 Typecheck/lint if the project has them configured, and if the environment

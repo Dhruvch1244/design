@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Compare } from "./compare";
 import { CopyButton } from "@/components/copy-button";
 import { Reveal } from "@/components/motion/reveal";
+import { craftRule, type CraftRule } from "@/lib/craft";
 
 /*
  * Design lessons. Every lesson is one rule, the reason, the code, and a live
@@ -12,11 +13,7 @@ import { Reveal } from "@/components/motion/reveal";
  * its fix, so it has to look the same whatever voice the site is in.
  */
 
-type Lesson = {
-  slug: string;
-  tag: string;
-  title: string;
-  rule: string;
+type Lesson = CraftRule & {
   why: string;
   code: string;
   demo: React.ReactNode;
@@ -221,19 +218,13 @@ function MeasureDemo() {
 
 const LESSONS: Lesson[] = [
   {
-    slug: "oklch-gradients",
-    tag: "Colour",
-    title: "Gradients go through OKLCH",
-    rule: "Interpolate gradients in OKLCH, never plain sRGB.",
+    ...craftRule("oklch-gradients"),
     why: "sRGB blends two saturated hues by averaging their channels, which drags the middle through grey: blue to yellow turns to mud. OKLCH is perceptual, so the midpoint keeps its lightness and chroma and the gradient looks like light, not dirt.",
     code: "background: linear-gradient(90deg in oklch, #2b6bff, #ffd02e);",
     demo: <GradientDemo />,
   },
   {
-    slug: "grain",
-    tag: "Colour",
-    title: "Add grain to big gradients",
-    rule: "A large, dark, smooth gradient needs a whisper of noise.",
+    ...craftRule("grain"),
     why: "8-bit screens only have 256 steps per channel. Stretch a subtle gradient over a whole hero and you can see the steps as bands. A 3-6% noise layer dithers the steps away and makes the surface feel like a material instead of a vector.",
     code: `.hero::after {
   content: ""; position: absolute; inset: 0;
@@ -267,10 +258,7 @@ const LESSONS: Lesson[] = [
     ),
   },
   {
-    slug: "hierarchy",
-    tag: "Layout",
-    title: "One loud thing per card",
-    rule: "If everything is bold, nothing is. Pick the one thing to read first.",
+    ...craftRule("hierarchy"),
     why: "Hierarchy comes from contrast between elements: size, weight and colour. Make the key number big, the label small and quiet, and the secondary text a softer colour. The reader's eye now has a path instead of a wall.",
     code: `.price  { font-size: 2.5rem; font-weight: 700; }
 .label  { font-size: .75rem; letter-spacing: .08em; color: var(--ink-faint); }
@@ -316,10 +304,7 @@ const LESSONS: Lesson[] = [
     ),
   },
   {
-    slug: "proximity",
-    tag: "Layout",
-    title: "Space shows what belongs together",
-    rule: "Tight inside a group, generous between groups.",
+    ...craftRule("proximity"),
     why: "When every gap is the same, the eye can't tell which label goes with which field. Put a label 6px from its input and 24px from the next field and the form reads as three clear pairs, with no extra lines or boxes.",
     code: `.field        { display: grid; gap: 6px; }   /* label ↔ input */
 .field + .field { margin-top: 24px; }          /* pair ↔ pair */`,
@@ -349,10 +334,7 @@ const LESSONS: Lesson[] = [
     })(),
   },
   {
-    slug: "layered-shadows",
-    tag: "Depth",
-    title: "Shadows come in layers",
-    rule: "Stack a tight contact shadow with a wide soft one, tinted, not black.",
+    ...craftRule("layered-shadows"),
     why: "A single big black blur looks like a smudge. Real objects cast a short dark shadow where they touch and a long faint one further away. Two or three layers at low opacity, tinted toward the background, read as an object resting on a surface.",
     code: `box-shadow:
   0 1px 2px  rgb(20 24 60 / .08),
@@ -384,20 +366,14 @@ const LESSONS: Lesson[] = [
     ),
   },
   {
-    slug: "concentric-radius",
-    tag: "Details",
-    title: "Nested corners are concentric",
-    rule: "Inner radius = outer radius − padding.",
+    ...craftRule("concentric-radius"),
     why: "Giving a card and the image inside it the same radius makes the gap between them fat at the corners and thin on the sides. Subtract the padding and the two curves share a centre, so the gap is even all the way round. Drag the padding to see it hold.",
     code: `.card  { border-radius: 28px; padding: 14px; }
 .card img { border-radius: calc(28px - 14px); }`,
     demo: <RadiusDemo />,
   },
   {
-    slug: "text-on-colour",
-    tag: "Colour",
-    title: "No grey text on colour",
-    rule: "On a coloured background, soften text with opacity of white, not grey.",
+    ...craftRule("text-on-colour"),
     why: `Grey is a different hue from the background, so it looks dirty and fails contrast. White at 70-80% opacity picks up the background's own hue and stays readable. Here: grey on blue is ${contrast("#9a9a9a", "#2b4cff").toFixed(1)}:1, white at 80% is about ${contrast("#d5dbff", "#2b4cff").toFixed(1)}:1.`,
     code: "color: rgb(255 255 255 / .8); /* not #9a9a9a */",
     demo: (() => {
@@ -424,19 +400,13 @@ const LESSONS: Lesson[] = [
     })(),
   },
   {
-    slug: "measure",
-    tag: "Type",
-    title: "Keep lines readable",
-    rule: "45-75 characters per line, line-height around 1.5-1.7 for body text.",
+    ...craftRule("measure"),
     why: "Width and leading are the two dials that decide whether a paragraph gets read or skimmed. Cap the measure in ch units so it scales with the font, and give body copy more leading than headings.",
     code: "p { max-width: 62ch; line-height: 1.65; }",
     demo: <MeasureDemo />,
   },
   {
-    slug: "big-type-tracking",
-    tag: "Type",
-    title: "Tighten big type, loosen small caps",
-    rule: "Large headings get negative tracking; tiny uppercase labels get positive tracking.",
+    ...craftRule("big-type-tracking"),
     why: "Fonts are spaced for reading sizes. Blown up to 64px the gaps look loose, so pull them in about 2-3%. Shrunk to 11px in capitals the letters crowd, so push them apart about 8-12%.",
     code: `h1     { font-size: 4rem; letter-spacing: -0.03em; line-height: 1; }
 .label { font-size: .7rem; text-transform: uppercase; letter-spacing: .1em; }`,
@@ -472,19 +442,13 @@ const LESSONS: Lesson[] = [
     })(),
   },
   {
-    slug: "easing",
-    tag: "Motion",
-    title: "Ease out, and be quick",
-    rule: "UI motion: ease-out (fast start, soft landing), 200-450ms. Never linear.",
+    ...craftRule("easing"),
     why: "Linear motion starts and stops like a machine. Things in the real world accelerate and settle, and an interface feels responsive when it reacts instantly and then settles in place. Press replay and watch the right half.",
     code: "transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);",
     demo: <EasingDemo />,
   },
   {
-    slug: "optical-alignment",
-    tag: "Details",
-    title: "Centre it for the eye, not the box",
-    rule: "Nudge asymmetric shapes (play icons, arrows) toward their visual weight.",
+    ...craftRule("optical-alignment"),
     why: "A play triangle's bounding box is centred, but most of its mass sits on the left, so it looks shoved left. Shift it right by roughly 1/12 of the button and it finally looks centred, even though the maths says it isn't.",
     code: ".play svg { transform: translateX(8%); }",
     demo: (() => {
@@ -512,10 +476,7 @@ const LESSONS: Lesson[] = [
     })(),
   },
   {
-    slug: "dark-elevation",
-    tag: "Depth",
-    title: "In the dark, lift with light",
-    rule: "On dark themes, raise surfaces by making them lighter and adding a hairline, not by adding shadow.",
+    ...craftRule("dark-elevation"),
     why: "Shadows vanish on a near-black page, so dark cards stacked on dark backgrounds merge into one slab. Step each level a little lighter and give it a 1px top highlight; that is how elevation reads when the room is dark. And never use pure #000 or #fff: the glare makes text shimmer.",
     code: `--surface-0: #0b0c10;  --surface-1: #12141b;  --surface-2: #1a1d27;
 .card { background: var(--surface-1);
@@ -636,6 +597,12 @@ export function Lessons() {
                   </p>
                   <p className="mt-4 max-w-[62ch] text-sm leading-relaxed text-muted-foreground">
                     {lesson.why}
+                  </p>
+                  <p className="mt-3 max-w-[62ch] text-xs leading-relaxed text-muted-foreground">
+                    <span className="mr-2 font-mono text-[10px] uppercase tracking-[0.18em] text-accent">
+                      On this site
+                    </span>
+                    {lesson.applied.replace(/`/g, "")}
                   </p>
                   <div className="relative mt-5">
                     <pre className="overflow-x-auto rounded-xl border border-border bg-card p-4 pr-12 font-mono text-[12px] leading-relaxed text-accent">

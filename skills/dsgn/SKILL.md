@@ -39,8 +39,9 @@ silently competing with a style the project already committed to.
 ## The seven style agents
 
 Each file in `agents/` is a complete, self-contained persona: a visual style
-plus that style's take on all five workflow facets (component building, page
-composition, theming, accessibility review, motion). None of them contradict
+plus that style's take on the workflow facets (component building, page
+composition, theming, accessibility review, motion); the sixth, the
+visual-craft pass, applies to every agent the same way. None of them contradict
 `reference/philosophy-summary.md` — the philosophy governs code structure and
 correctness regardless of which visual voice is chosen; the agents only
 differ in what the UI *looks and moves like*.
@@ -183,8 +184,12 @@ differs.
 3. Install real components with `npx @dhruvchoudhary/dsgn add <name>` (or
    `<name1> <name2> ...` for several at once) rather than hand-writing a
    component that already exists in the registry.
-4. Apply `reference/workflow-checklist.md`'s five facets in the chosen
-   agent's voice before considering the work done.
+4. Apply `reference/workflow-checklist.md`'s six facets in the chosen
+   agent's voice before considering the work done. The sixth is the
+   visual-craft pass (`reference/visual-craft.md`): OKLCH gradients, grain,
+   one loud thing per section, proximity, layered tinted shadows, measure,
+   tracking, ease-out motion, concentric corners. It is what separates a
+   build that works from one that looks designed rather than generated.
 5. **Verify before calling it done.** A build that reads correctly in your
    own source review can still be broken in ways only rendering it catches
    — this is the single biggest gap between a skill-produced build and one
@@ -227,7 +232,8 @@ Everything in `reference/` is derived from real files in this repo at the
 time this skill was written:
 
 - `philosophy/AGENTS.md` (and its siblings `architecture.md`,
-  `ui-interaction.md`, `code-style.md`, `anti-patterns.md`, `worlds.md`)
+  `ui-interaction.md`, `code-style.md`, `anti-patterns.md`, `worlds.md`,
+  `visual-craft.md`)
 - `packages/registry/registry.json` and the component sources under
   `packages/registry/src/components/`
 - `apps/site/app/globals.css` (the token system)

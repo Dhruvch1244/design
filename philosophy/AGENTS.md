@@ -8,7 +8,11 @@ writes code.
 
 Longer treatments of each pillar live in the sibling files in this directory
 (`architecture.md`, `ui-interaction.md`, `code-style.md`, `anti-patterns.md`,
-`worlds.md`).
+`worlds.md`). Two companions are sourced differently and say so: `motion.md`
+(animation decisions on this repo's own site) and `visual-craft.md` (twelve
+craft rules — OKLCH gradients, grain, hierarchy, spacing, layered shadows,
+concentric radii, measure, tracking, easing — each checked against the site
+and demoed live on `/lessons`).
 Read this file first; it stands on its own.
 
 ## Why this file exists

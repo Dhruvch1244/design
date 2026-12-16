@@ -1,6 +1,6 @@
-# Workflow checklist — the five facets
+# Workflow checklist — the six facets
 
-Every style agent in `agents/` applies these five facets in its own voice.
+Every style agent in `agents/` applies these six facets in its own voice.
 This file defines what each facet concretely means, grounded in this repo's
 real registry, tokens, and motion primitives — not generic advice.
 
@@ -153,3 +153,23 @@ real registry, tokens, and motion primitives — not generic advice.
   the ref-driven transform itself) and no-ops the pointer handler when
   reduced motion is requested, so the wrapped button/link stays fully
   functional with zero motion rather than being removed outright.
+
+## 6. Visual Craft pass
+
+Run this last, after the layout works and before reporting done. Details and
+the "do / not" table are in `reference/visual-craft.md`; this is the short form.
+
+- Every gradient interpolates `in oklch`; every large gradient has one grain
+  layer over it.
+- Each card and each section has exactly one loudest element. A hero gets one
+  filled CTA; the second action is a text link.
+- Spacing inside a group is visibly tighter than between groups.
+- Shadows are 3-4 tinted layers, never one black blur. On dark themes,
+  raised surfaces are lighter than the page and carry a 1px top highlight.
+- Body text is capped at a measure (≤ 75ch) with 1.5-1.7 leading. Display
+  type is tracked in, tiny uppercase labels tracked out.
+- Transitions ease out in 200-450ms on the voice's named curve.
+- Nested corners are concentric (inner = outer − padding); icons and arrows
+  are optically, not mathematically, centred.
+- No grey text on a coloured fill; no pure black or white surfaces.
+- A voice may break a rule only where its agent file says so explicitly.

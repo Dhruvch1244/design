@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Eyebrow } from "@/components/brand/eyebrow";
 import { Reveal } from "@/components/motion/reveal";
+import { Link } from "@/components/link";
 import { Lessons, LESSON_COUNT } from "@/components/lessons/lessons";
 
 export const metadata: Metadata = {
@@ -15,16 +16,29 @@ export default function LessonsPage() {
       <Reveal>
         <section className="pt-10 sm:pt-16">
           <Eyebrow>Field notes · {LESSON_COUNT} lessons</Eyebrow>
-          <h1 className="mt-6 font-display text-6xl uppercase leading-[0.92] tracking-wide sm:text-8xl">
+          <h1 className="display-tight mt-6 font-display text-6xl uppercase leading-[0.92] sm:text-8xl">
             Design
             <br />
             <span className="neon-headline">lessons.</span>
           </h1>
-          <p className="mt-6 max-w-xl text-lg text-muted-foreground">
+          <p className="measure mt-6 max-w-[52ch] text-lg text-muted-foreground">
             Small rules that separate a page that looks fine from one that looks
-            expensive. Each comes with the reason, the CSS, and a live before
-            and after: drag the divider across and see the difference for
-            yourself.
+            expensive. Each comes with the reason, the CSS, a live before and
+            after, and where this site follows it.
+          </p>
+          <p className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+            <Link
+              href="/philosophy/visual-craft"
+              className="font-medium text-foreground transition-colors duration-300 ease-fluid hover:text-accent"
+            >
+              Read them as philosophy →
+            </Link>
+            <Link
+              href="/skill"
+              className="text-muted-foreground transition-colors duration-300 ease-fluid hover:text-accent"
+            >
+              Built into the dsgn Skill →
+            </Link>
           </p>
         </section>
       </Reveal>

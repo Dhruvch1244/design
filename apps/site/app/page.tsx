@@ -11,43 +11,38 @@ import { CopyButton } from "@/components/copy-button";
 import { SHOWCASE_SITES } from "@/lib/showcase-sites";
 import { PoleStar } from "@/components/fx/pole-star";
 import { Holo } from "@/components/fx/holo";
+import { CRAFT_RULES } from "@/lib/craft";
 
 const PILLARS = [
   {
     title: "Physical separation",
     body: "Logic that can't import your UI framework, enforced by the build — not a naming convention.",
     app: "lyric-viewer",
-    span: "sm:col-span-4",
   },
   {
     title: "One scheduler",
     body: "Every background job goes through one deliberate engine, never an ad-hoc thread per call site.",
     app: "lyric-viewer",
-    span: "sm:col-span-2",
   },
   {
     title: "Non-destructive by default",
     body: "Edits are an overlay over an untouched original. Undo is structural, not reconstructed.",
     app: "file-viewer",
-    span: "sm:col-span-2",
   },
   {
     title: "Trust the data",
     body: "Gatekeep structure, never content. The user's data is the user's data.",
     app: "file-viewer",
-    span: "sm:col-span-4",
   },
   {
     title: "Measure, don't guess",
     body: "Performance claims are proven against the real thing, under real load, more than once.",
     app: "lyric-viewer",
-    span: "sm:col-span-3",
   },
   {
     title: "Idioms stay current",
     body: "Framework footguns from stale training data get written down with their exact failure mode.",
     app: "review-grader",
-    span: "sm:col-span-3",
   },
 ] as const;
 
@@ -94,18 +89,18 @@ export default function Home() {
       <CursorGlow className="grid grid-cols-1 gap-8 rounded-[2rem] pb-10 pt-14 sm:pt-20 md:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] md:items-center md:gap-4">
         <Reveal className="min-w-0">
           <Eyebrow>Philosophy · 001</Eyebrow>
-          <h1 className="mt-6 font-display text-6xl uppercase leading-[0.95] tracking-wide sm:text-7xl">
+          <h1 className="display-tight mt-6 font-display text-6xl uppercase leading-[0.92] sm:text-7xl">
             A fixed point
             <br />
             for <span className="neon-headline">design decisions.</span>
           </h1>
-          <p className="mt-6 max-w-md text-lg text-muted-foreground">
-            Every rule here was extracted from a decision that actually shipped
-            in a real app — named, with the file it lives in. Read it as a
-            portable file any AI tool can load, hand it to Claude as a Skill, or
-            install the components it produced with one command.
+          <p className="measure mt-6 max-w-[44ch] text-lg text-muted-foreground">
+            Rules for code and for craft, each one taken from a decision that
+            shipped and named with the file it lives in. Load them into any AI
+            tool, hand them to Claude as a Skill, or install the components
+            they produced.
           </p>
-          <div className="mt-10 flex flex-wrap items-center gap-4">
+          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
             <Magnetic>
               <Button
                 asChild
@@ -116,23 +111,14 @@ export default function Home() {
                 <Link href="/skill">Install the Skill</Link>
               </Button>
             </Magnetic>
-            <Magnetic>
-              <Button
-                asChild
-                variant="outline"
-                size="lg"
-                className="rounded-full px-7"
-              >
-                <Link href="/philosophy">Read the philosophy</Link>
-              </Button>
-            </Magnetic>
+            <Link
+              href="/philosophy"
+              className="group inline-flex items-center gap-1.5 text-sm font-medium text-foreground transition-colors duration-300 ease-fluid hover:text-accent"
+            >
+              Read the philosophy
+              <Arrow />
+            </Link>
           </div>
-          <Link
-            href="/components"
-            className="mt-4 inline-block text-sm text-muted-foreground hover:text-accent hover:underline"
-          >
-            or browse components →
-          </Link>
         </Reveal>
 
         <Reveal delay={150} className="min-w-0">
@@ -171,17 +157,97 @@ export default function Home() {
         </Holo>
       </Reveal>
 
+      <section className="mt-32 sm:mt-40" aria-labelledby="code-rules">
+        <SectionHead
+          id="code-rules"
+          label="Rules for code · 10"
+          title="Taken from code that shipped."
+          action={{ href: "/philosophy", text: "All ten, with the commits" }}
+        >
+          Each one came out of a real app, usually after the naive version
+          broke. They hold whichever voice the UI is in.
+        </SectionHead>
+        <ol className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {PILLARS.map((pillar, i) => (
+            <li key={pillar.title} className="min-w-0">
+              <Reveal delay={i * 60} className="h-full">
+                <Holo max={5}>
+                  <Frame className="flex h-full flex-col" glow={false}>
+                    <span className="label-caps font-mono text-muted-foreground">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <h3 className="display-tight mt-3 font-display text-2xl uppercase leading-none">
+                      {pillar.title}
+                    </h3>
+                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                      {pillar.body}
+                    </p>
+                    <Link
+                      href={`/case-studies/${pillar.app}`}
+                      className="group label-caps mt-auto inline-flex items-center gap-1.5 pt-6 font-mono text-accent"
+                    >
+                      shipped in {pillar.app}
+                      <Arrow />
+                    </Link>
+                  </Frame>
+                </Holo>
+              </Reveal>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="mt-32 sm:mt-40" aria-labelledby="craft-rules">
+        <SectionHead
+          id="craft-rules"
+          label={`Rules for craft · ${CRAFT_RULES.length}`}
+          title="The details that stop it looking generated."
+          action={{ href: "/lessons", text: "See each one demoed" }}
+        >
+          Gradients, shadows, corners, type and motion. This site follows every
+          one of them; each lesson says where.
+        </SectionHead>
+        <Reveal>
+          <ol className="mt-12 grid grid-cols-1 border-t border-border sm:grid-cols-2">
+            {CRAFT_RULES.map((rule, i) => (
+              <li key={rule.slug} className="min-w-0 border-b border-border sm:odd:border-r sm:odd:pr-8 sm:even:pl-8">
+                <Link
+                  href={`/lessons#${rule.slug}`}
+                  className="group grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-3 py-5"
+                >
+                  <span className="pt-0.5 font-mono text-xs text-muted-foreground transition-colors duration-300 ease-fluid group-hover:text-accent">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="flex items-baseline justify-between gap-3">
+                      <span className="font-medium text-foreground transition-colors duration-300 ease-fluid group-hover:text-accent">
+                        {rule.title}
+                      </span>
+                      <span className="label-caps shrink-0 font-mono text-[10px] text-muted-foreground">
+                        {rule.tag}
+                      </span>
+                    </span>
+                    <span className="mt-1 block text-sm leading-relaxed text-muted-foreground">
+                      {rule.rule}
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </Reveal>
+      </section>
+
       <Reveal>
-        <CursorGlow className="mt-8 rounded-[2rem] py-4">
-          <Eyebrow>Built with dsgn, not just demoed with it</Eyebrow>
-          <h2 className="mt-6 font-display text-3xl uppercase leading-tight tracking-wide sm:text-4xl">
-            One prompt. A real app.
-          </h2>
-          <p className="mt-4 max-w-2xl text-muted-foreground">
+        <CursorGlow className="mt-32 rounded-[2rem] py-4 sm:mt-40">
+          <SectionHead
+            label="Built with dsgn, not just demoed with it"
+            title="One prompt. A real app."
+          >
             {SHOWCASE_SITES.length === 1
               ? `${SHOWCASE_SITES[0].name} — a genuine external project, installing this registry from npm like any other consumer, shipped from a single prompt to a design-focused Claude Code agent.`
               : `${SHOWCASE_SITES.length} genuine external projects, each installing this registry from npm like any other consumer, each shipped from one prompt to a design-focused Claude Code agent.`}
-          </p>
+          </SectionHead>
 
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
             {SHOWCASE_SITES.map((site, i) => (
@@ -203,7 +269,7 @@ export default function Home() {
                     </div>
                     <div className="p-4">
                       <div className="flex items-center justify-between gap-2">
-                        <p className="font-display text-sm uppercase tracking-wide">
+                        <p className="font-display text-base uppercase">
                           {site.name}
                         </p>
                         <Badge
@@ -228,7 +294,7 @@ export default function Home() {
               <p className="font-mono text-xs text-muted-foreground">
                 the prompt, in short
               </p>
-              <blockquote className="mt-3 border-l-2 border-accent/40 pl-4 text-sm italic text-muted-foreground">
+              <blockquote className="measure mt-3 border-l-2 border-accent/40 pl-4 text-sm italic text-muted-foreground">
                 &ldquo;{SHOWCASE_PROMPT_EXCERPT}&rdquo;
               </blockquote>
             </div>
@@ -242,58 +308,85 @@ export default function Home() {
       </Reveal>
 
       <Reveal>
-        <Frame glow={false} className="mt-4">
-          <p className="text-sm font-medium">Embed the live component count</p>
-          <p className="mt-1 text-sm text-muted-foreground">
+        <details className="group/embed mt-24 border-t border-border pt-6">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-medium [&::-webkit-details-marker]:hidden">
+            Embed the live component count
+            <span
+              aria-hidden="true"
+              className="font-mono text-muted-foreground transition-transform duration-300 ease-fluid group-open/embed:rotate-45"
+            >
+              +
+            </span>
+          </summary>
+          <p className="mt-2 text-sm text-muted-foreground">
             Backed by the real registry — updates itself on every build, never a
             stale number.
           </p>
-          <div className="relative mt-4">
-            <pre className="overflow-x-auto rounded-lg border border-border bg-card p-4 pr-14 font-mono text-xs text-accent">
-              <code>{BADGE_MARKDOWN}</code>
-            </pre>
-            <div className="absolute right-3 top-3">
-              <CopyButton text={BADGE_MARKDOWN} />
+          {[BADGE_MARKDOWN, RECIPES_BADGE_MARKDOWN].map((md) => (
+            <div key={md} className="relative mt-3">
+              <pre className="overflow-x-auto rounded-xl border border-border bg-card p-4 pr-14 font-mono text-xs text-accent">
+                <code>{md}</code>
+              </pre>
+              <div className="absolute right-3 top-3">
+                <CopyButton text={md} />
+              </div>
             </div>
-          </div>
-          <div className="relative mt-3">
-            <pre className="overflow-x-auto rounded-lg border border-border bg-card p-4 pr-14 font-mono text-xs text-accent">
-              <code>{RECIPES_BADGE_MARKDOWN}</code>
-            </pre>
-            <div className="absolute right-3 top-3">
-              <CopyButton text={RECIPES_BADGE_MARKDOWN} />
-            </div>
-          </div>
-        </Frame>
+          ))}
+        </details>
       </Reveal>
+    </div>
+  );
+}
 
-      <section className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-6">
-        {PILLARS.map((pillar, i) => (
-          <Reveal key={pillar.title} delay={i * 60} className={pillar.span}>
-            <Holo max={5}>
-              <Frame className="h-full" glow={false}>
-                <div className="flex items-start justify-between gap-4">
-                  <h2 className="font-display text-xl uppercase tracking-wide">
-                    {pillar.title}
-                  </h2>
-                  <span className="font-mono text-xs text-muted-foreground">
-                    0{i + 1}
-                  </span>
-                </div>
-                <p className="mt-3 text-sm text-muted-foreground">
-                  {pillar.body}
-                </p>
-                <Link
-                  href={`/case-studies/${pillar.app}`}
-                  className="mt-5 inline-block font-mono text-[11px] uppercase tracking-[0.15em] text-accent hover:underline"
-                >
-                  shipped in {pillar.app} →
-                </Link>
-              </Frame>
-            </Holo>
-          </Reveal>
-        ))}
-      </section>
+function Arrow() {
+  // Sits 1px low: an arrow's weight is on its shaft, so box-centred it
+  // looks high (craft rule "optical-alignment").
+  return (
+    <span
+      aria-hidden="true"
+      className="translate-y-px font-sans tracking-normal transition-transform duration-300 ease-fluid group-hover:translate-x-1"
+    >
+      →
+    </span>
+  );
+}
+
+function SectionHead({
+  id,
+  label,
+  title,
+  action,
+  children,
+}: {
+  id?: string;
+  label: string;
+  title: string;
+  action?: { href: string; text: string };
+  children: React.ReactNode;
+}) {
+  // Tight inside the group (label → title → lead), generous between
+  // sections (craft rule "proximity").
+  return (
+    <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
+      <div className="min-w-0">
+        <p className="label-caps font-mono text-accent">{label}</p>
+        <h2
+          id={id}
+          className="display-tight mt-3 font-display text-4xl uppercase leading-[0.95] sm:text-5xl"
+        >
+          {title}
+        </h2>
+        <p className="measure mt-4 text-muted-foreground">{children}</p>
+      </div>
+      {action ? (
+        <Link
+          href={action.href}
+          className="group inline-flex items-center gap-1.5 text-sm font-medium text-foreground transition-colors duration-300 ease-fluid hover:text-accent"
+        >
+          {action.text}
+          <Arrow />
+        </Link>
+      ) : null}
     </div>
   );
 }

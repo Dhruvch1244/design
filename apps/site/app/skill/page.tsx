@@ -1463,7 +1463,7 @@ const REFERENCE_DOCS = [
   {
     file: "reference/component-registry.md",
     title: "Component registry",
-    body: "The real 36 UI components plus utils, sourced from packages/registry/registry.json and each component's actual source — real prop names, real variants.",
+    body: "The real 56 UI components plus utils, sourced from packages/registry/registry.json and each component's actual source — real prop names, real variants.",
   },
   {
     file: "reference/tokens.md",
@@ -1478,7 +1478,12 @@ const REFERENCE_DOCS = [
   {
     file: "reference/workflow-checklist.md",
     title: "Workflow checklist",
-    body: "What each of the five workflow facets (build/compose/theme/a11y-review/motion) concretely means, grounded in this repo's real motion primitives and performance guardrails.",
+    body: "What each of the six workflow facets (build/compose/theme/a11y-review/motion/craft) concretely means, grounded in this repo's real motion primitives and performance guardrails.",
+  },
+  {
+    file: "reference/visual-craft.md",
+    title: "Visual craft",
+    body: "Twelve rules for how the result looks — OKLCH gradients, grain, hierarchy, proximity, layered tinted shadows, dark elevation, measure, tracking, easing, concentric corners — each with where this site follows it. Demoed live on /lessons.",
   },
 ] as const;
 
