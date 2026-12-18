@@ -16,8 +16,24 @@ export function isCoarsePointer() {
   return window.matchMedia("(pointer: coarse)").matches;
 }
 
+// Voices whose palette ignores the theme toggle (globals.css): these are
+// light, or dark, under both themes.
+const LIGHT_VOICES = new Set(["editorial-warm", "soft-minimal", "iron-poster"]);
+const DARK_VOICES = new Set([
+  "neon-cyberpunk",
+  "startup",
+  "terminal-phosphor",
+  "arcade-synth",
+  "pit-lane",
+  "night-shift",
+]);
+
 export function isLightTheme() {
-  return document.documentElement.getAttribute("data-theme") === "light";
+  const root = document.documentElement;
+  const voice = root.getAttribute("data-voice") ?? "";
+  if (LIGHT_VOICES.has(voice)) return true;
+  if (DARK_VOICES.has(voice)) return false;
+  return root.getAttribute("data-theme") === "light";
 }
 
 /** Calls `cb` whenever theme, accent or voice changes on <html>. */

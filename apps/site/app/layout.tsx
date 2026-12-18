@@ -1,5 +1,22 @@
 import type { Metadata, Viewport } from "next";
-import { Bebas_Neue, Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
+import {
+  Anton,
+  Archivo,
+  Archivo_Black,
+  Barlow,
+  Barlow_Condensed,
+  Bebas_Neue,
+  Bricolage_Grotesque,
+  Fraunces,
+  Fredoka,
+  Hanken_Grotesk,
+  Inter,
+  JetBrains_Mono,
+  Manrope,
+  Nunito,
+  Press_Start_2P,
+  VT323,
+} from "next/font/google";
 import { SiteChrome } from "@/components/site-chrome";
 import "./globals.css";
 
@@ -23,9 +40,117 @@ const hanken = Hanken_Grotesk({
 // the mono face specifically.
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains",
-  weight: ["400", "700"],
   subsets: ["latin"],
 });
+
+// One face (or pair) per voice and world in the Remix panel; globals.css
+// re-points --font-bebas/--font-hanken/--font-jetbrains to these under
+// [data-voice]. preload:false keeps them out of the first paint: the
+// browser fetches a face only once a voice that uses it is picked.
+const vfFraunces = Fraunces({
+  subsets: ["latin"],
+  preload: false,
+  display: "swap",
+  variable: "--vf-fraunces",
+  axes: ["opsz", "SOFT"],
+});
+const vfManrope = Manrope({
+  subsets: ["latin"],
+  preload: false,
+  display: "swap",
+  variable: "--vf-manrope",
+});
+const vfAnton = Anton({
+  subsets: ["latin"],
+  preload: false,
+  display: "swap",
+  variable: "--vf-anton",
+  weight: "400",
+});
+const vfInter = Inter({
+  subsets: ["latin"],
+  preload: false,
+  display: "swap",
+  variable: "--vf-inter",
+});
+const vfBricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  preload: false,
+  display: "swap",
+  variable: "--vf-bricolage",
+  axes: ["wdth"],
+});
+const vfPixel = Press_Start_2P({
+  subsets: ["latin"],
+  preload: false,
+  display: "swap",
+  variable: "--vf-pixel",
+  weight: "400",
+});
+const vfVt = VT323({
+  subsets: ["latin"],
+  preload: false,
+  display: "swap",
+  variable: "--vf-vt",
+  weight: "400",
+});
+const vfArchivoBlack = Archivo_Black({
+  subsets: ["latin"],
+  preload: false,
+  display: "swap",
+  variable: "--vf-archivo-black",
+  weight: "400",
+});
+const vfArchivo = Archivo({
+  subsets: ["latin"],
+  preload: false,
+  display: "swap",
+  variable: "--vf-archivo",
+});
+const vfBarlowC = Barlow_Condensed({
+  subsets: ["latin"],
+  preload: false,
+  display: "swap",
+  variable: "--vf-barlow-c",
+  weight: ["600", "800"],
+  style: ["normal", "italic"],
+});
+const vfBarlow = Barlow({
+  subsets: ["latin"],
+  preload: false,
+  display: "swap",
+  variable: "--vf-barlow",
+  weight: ["400", "500", "600"],
+});
+const vfFredoka = Fredoka({
+  subsets: ["latin"],
+  preload: false,
+  display: "swap",
+  variable: "--vf-fredoka",
+});
+const vfNunito = Nunito({
+  subsets: ["latin"],
+  preload: false,
+  display: "swap",
+  variable: "--vf-nunito",
+});
+const voiceFonts = [
+  vfFraunces,
+  vfManrope,
+  vfAnton,
+  vfInter,
+  vfBricolage,
+  vfPixel,
+  vfVt,
+  vfArchivoBlack,
+  vfArchivo,
+  vfBarlowC,
+  vfBarlow,
+  vfFredoka,
+  vfNunito,
+]
+  .map((f) => f.variable)
+  .join(" ");
 
 export const metadata: Metadata = {
   title: "Dhruv Choudhary — a design philosophy, made usable",
@@ -65,8 +190,10 @@ const THEME_SCRIPT = `(function () {
     var stored = localStorage.getItem('theme');
     var theme = stored || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
     document.documentElement.setAttribute('data-theme', theme);
-    var accent = localStorage.getItem('accent') || 'cyan';
-    document.documentElement.setAttribute('data-accent', accent);
+    // No stored accent means "the voice's own accent" (cyan for the default
+    // voice); globals.css keys voice accents on :not([data-accent]).
+    var accent = localStorage.getItem('accent');
+    if (accent) document.documentElement.setAttribute('data-accent', accent);
     var voice = localStorage.getItem('voice');
     if (voice) document.documentElement.setAttribute('data-voice', voice);
     var radius = localStorage.getItem('radius-scale');
@@ -81,7 +208,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${bebasNeue.variable} ${hanken.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${bebasNeue.variable} ${hanken.variable} ${jetbrainsMono.variable} ${voiceFonts} h-full antialiased`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />

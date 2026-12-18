@@ -167,6 +167,24 @@ export function Aurora() {
         document.documentElement.dataset.aurora = "1";
       }
     }
+    // A voice that draws its own backdrop sets --aurora: off (globals.css);
+    // the canvas is display:none then, so stop rendering it altogether.
+    const isOff = () =>
+      getComputedStyle(document.documentElement).getPropertyValue("--aurora").trim() === "off";
+    let off = isOff();
+    function syncOff() {
+      off = isOff();
+      if (off) {
+        cancelAnimationFrame(raf);
+        delete document.documentElement.dataset.aurora;
+        delete canvas!.dataset.ready;
+      } else if (still || document.hidden) {
+        draw(performance.now());
+      } else {
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(loop);
+      }
+    }
     function loop(now: number) {
       if (now - lastDraw >= frameMs) {
         lastDraw = now;
@@ -175,12 +193,15 @@ export function Aurora() {
       raf = requestAnimationFrame(loop);
     }
     function redraw() {
+      if (off) return;
       if (still || document.hidden) draw(performance.now());
     }
 
     const stopLook = onLookChange(() => {
       readColors();
-      redraw();
+      const wasOff = off;
+      if (isOff() !== wasOff) syncOff();
+      else redraw();
     });
     function onMove(e: PointerEvent) {
       mouse.tx = (e.clientX / window.innerWidth - 0.5) * 2;
@@ -191,11 +212,11 @@ export function Aurora() {
       redraw();
     }
     function onScroll() {
-      if (still) draw(performance.now());
+      if (still && !off) draw(performance.now());
     }
     function onVisibility() {
       cancelAnimationFrame(raf);
-      if (!document.hidden && !still) raf = requestAnimationFrame(loop);
+      if (!document.hidden && !still && !off) raf = requestAnimationFrame(loop);
     }
     window.addEventListener("resize", onResize);
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -203,7 +224,9 @@ export function Aurora() {
     if (!still)
       window.addEventListener("pointermove", onMove, { passive: true });
 
-    if (still) draw(performance.now());
+    if (off) {
+      // Nothing to draw until a voice turns the aurora back on.
+    } else if (still) draw(performance.now());
     else raf = requestAnimationFrame(loop);
 
     return () => {

@@ -73,6 +73,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
       <div className="mesh-gradient" />
       <Aurora />
       <Starfield />
+      <div className="voice-backdrop" aria-hidden="true" />
       <div className="grain-overlay" />
       <Nav />
       <CommandPalette />
