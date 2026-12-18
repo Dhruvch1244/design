@@ -29,7 +29,7 @@ export const CRAFT_RULES: readonly CraftRule[] = [
     tag: "Colour",
     title: "Add grain to big gradients",
     rule: "A large, dark, smooth gradient needs a whisper of noise.",
-    applied: "A fixed `.grain-overlay` (7% fractal noise, overlay blend) dithers the aurora and mesh backdrop on every page (site-chrome.tsx).",
+    applied: "A fixed `.grain-overlay` (4.5% fractal noise) sits on the aurora, under the content, on every page (site-chrome.tsx).",
   },
   {
     slug: "hierarchy",

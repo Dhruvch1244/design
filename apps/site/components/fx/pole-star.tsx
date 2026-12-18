@@ -170,8 +170,9 @@ export function PoleStar({ className }: { className?: string }) {
     readLook();
 
     // Dust sphere: Fibonacci points, each with a fixed tint and twinkle phase.
-    const N = coarse || window.innerWidth < 640 ? 420 : 760;
-    const dust: { p: V3; tint: number; tw: number }[] = [];
+    const N = coarse || window.innerWidth < 640 ? 320 : 760;
+    const RING_DOTS = coarse ? 96 : 140;
+    const dust: { p: V3; tint: number; tw: number; col: string }[] = [];
     for (let i = 0; i < N; i++) {
       const y = 1 - (i / (N - 1)) * 2;
       const r = Math.sqrt(1 - y * y);
@@ -181,8 +182,21 @@ export function PoleStar({ className }: { className?: string }) {
         p: [Math.cos(th) * r * jitter, y * jitter, Math.sin(th) * r * jitter],
         tint: ((i * 31) % 100) / 100,
         tw: i * 1.7,
+        col: "",
       });
     }
+    let ringCols: string[] = [];
+    function tintDust() {
+      const css = (c: RGB) => `rgb(${c[0] | 0},${c[1] | 0},${c[2] | 0})`;
+      for (const d of dust)
+        d.col = css(
+          d.tint < 0.5
+            ? mix(accent, violet, d.tint * 2)
+            : mix(violet, magenta, (d.tint - 0.5) * 2),
+        );
+      ringCols = RINGS.map((_, ri) => css(mix(accent, violet, ri / 2)));
+    }
+    tintDust();
 
     function resize() {
       const rect = canvas!.getBoundingClientRect();
@@ -252,13 +266,13 @@ export function PoleStar({ className }: { className?: string }) {
       // Orbits: dotted, brighter in front.
       c.globalCompositeOperation = light ? "source-over" : "lighter";
       RINGS.forEach((_, ri) => {
-        for (let k = 0; k < 140; k++) {
-          const pr = project(ringPoint(ri, (k / 140) * Math.PI * 2));
+        // One colour string per ring, opacity through globalAlpha: building
+        // an rgba() string for every dot every frame was most of the cost.
+        c.fillStyle = ringCols[ri];
+        for (let k = 0; k < RING_DOTS; k++) {
+          const pr = project(ringPoint(ri, (k / RING_DOTS) * Math.PI * 2));
           const front = (pr.z + 2) / 4;
-          c.fillStyle = rgba(
-            mix(accent, violet, ri / 2),
-            (0.08 + front * 0.32) * boost,
-          );
+          c.globalAlpha = (0.08 + front * 0.32) * boost;
           c.fillRect(pr.x - 0.75, pr.y - 0.75, 1.5, 1.5);
         }
       });
@@ -268,14 +282,13 @@ export function PoleStar({ className }: { className?: string }) {
         const pr = project(d.p);
         const front = (pr.z + 1) / 2;
         const tw = still ? 1 : 0.75 + 0.25 * Math.sin(t * 2 + d.tw);
-        const col =
-          d.tint < 0.5
-            ? mix(accent, violet, d.tint * 2)
-            : mix(violet, magenta, (d.tint - 0.5) * 2);
-        c.fillStyle = rgba(col, (0.12 + front * 0.6) * tw * boost);
+        c.fillStyle = d.col;
+        c.globalAlpha = Math.min(1, (0.12 + front * 0.6) * tw * boost);
         const s = (0.6 + front * 1.3) * pr.s * (light ? 1.15 : 1);
         c.fillRect(pr.x - s / 2, pr.y - s / 2, s, s);
       }
+
+      c.globalAlpha = 1;
 
       // The pole star: glow, four spikes, a hot core.
       const pulse = still ? 1 : 0.92 + 0.08 * Math.sin(t * 1.6);
@@ -425,7 +438,14 @@ export function PoleStar({ className }: { className?: string }) {
     let raf = 0;
     let visible = true;
     let last = performance.now();
+    // Touch devices draw at 30fps: the sphere turns slowly enough that the
+    // difference doesn't show, and it halves the main-thread cost.
+    const minFrame = coarse ? 1000 / 30 - 2 : 0;
     function loop(now: number) {
+      if (now - last < minFrame) {
+        raf = requestAnimationFrame(loop);
+        return;
+      }
       const dt = Math.min(50, now - last);
       last = now;
       t += dt / 1000;
@@ -520,6 +540,7 @@ export function PoleStar({ className }: { className?: string }) {
     ro.observe(canvas);
     const stopLook = onLookChange(() => {
       readLook();
+      tintDust();
       if (still) draw();
     });
     function onVisibility() {

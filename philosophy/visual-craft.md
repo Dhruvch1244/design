@@ -46,17 +46,19 @@ and the holo cards' conic edge all say `in oklch` (`apps/site/app/globals.css`).
 ### 2. Add grain to big gradients
 
 A large, dark, smooth gradient bands on 8-bit screens (256 steps per
-channel, stretched over 1000 px). A 3-7% noise layer dithers the steps away
+channel, stretched over 1000 px). A 3-6% noise layer dithers the steps away
 and makes the surface read as a material.
 
 ```css
-.grain-overlay { position: fixed; inset: 0; pointer-events: none;
-  background-image: url(noise.svg); opacity: .07; mix-blend-mode: overlay; }
+.grain-overlay { position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image: url(noise.svg); opacity: .045; }
 ```
 
 On this site: `.grain-overlay`, mounted once in `components/site-chrome.tsx`
-over the aurora and mesh. It was at 3.5%, which overlay blending made
-invisible on the dark void; 7% is the first value that actually dithers.
+just above the aurora and below the content, at 4.5% with no blend mode. It
+first sat above everything at z-30 with `mix-blend-mode: overlay`, which made
+every scroll frame re-blend the whole page against the animated backdrop;
+grain only has to cover the gradient, so it lives with the gradient.
 → [See it live](/lessons#grain)
 
 ### 3. No grey text on colour

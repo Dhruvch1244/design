@@ -13,7 +13,7 @@ each are at https://design.dhruvchoudhary.com/lessons.
 | # | Rule | Do | Not |
 |---|---|---|---|
 | 1 | Gradients go through OKLCH | `linear-gradient(90deg in oklch, a, b)`; `radial-gradient(40% 40% at 20% 20% in oklch, …)`; `color-mix(in oklch, …)` | plain sRGB between two saturated hues (the midpoint goes grey) |
-| 2 | Grain over big gradients | one fixed noise layer, 3-7% opacity, `mix-blend-mode: overlay`, `pointer-events: none` | a smooth full-screen gradient that bands on 8-bit screens |
+| 2 | Grain over big gradients | one fixed noise layer, 3-6% opacity, between the gradient and the content (not over everything), `pointer-events: none` | a smooth full-screen gradient that bands on 8-bit screens |
 | 3 | No grey text on colour | `rgb(255 255 255 / .8)` or the fill's `*-foreground` token | `#999` on a coloured fill |
 | 4 | One loud thing per card/section | one filled CTA, the rest text links; one big number, small quiet labels | two equal pill buttons plus a third link |
 | 5 | Proximity | gaps inside a group visibly smaller than between groups (label→title ~0.75rem, sections 8-10rem) | the same `gap-4` everywhere |
