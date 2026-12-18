@@ -4,10 +4,30 @@ import { usePathname } from "next/navigation";
 import { Link } from "@/components/link";
 import { Nav } from "@/components/nav";
 import { Mark } from "@/components/brand/mark";
-import { CommandPalette } from "@/components/command-palette";
-import { Starfield } from "@/components/starfield";
-import { Aurora } from "@/components/fx/aurora";
-import { RemixPanel } from "@/components/remix-panel";
+import dynamic from "next/dynamic";
+
+// None of these is needed to hydrate the page: the palette waits for ⌘K, the
+// Remix panel is a corner button, and the backdrop has a CSS fallback (the
+// mesh) until the canvas draws. Loading them as separate client-only chunks
+// takes cmdk, the Remix panel and the WebGL setup off the hydration path,
+// which was 300-800ms of main-thread time per page on a throttled phone.
+const CommandPalette = dynamic(
+  () => import("@/components/command-palette").then((m) => m.CommandPalette),
+  { ssr: false },
+);
+// Server-rendered so its corner button is in the first paint; only its
+// code is split out.
+const RemixPanel = dynamic(() =>
+  import("@/components/remix-panel").then((m) => m.RemixPanel),
+);
+const Aurora = dynamic(
+  () => import("@/components/fx/aurora").then((m) => m.Aurora),
+  { ssr: false },
+);
+const Starfield = dynamic(
+  () => import("@/components/starfield").then((m) => m.Starfield),
+  { ssr: false },
+);
 
 const FOOTER_LINKS = [
   { href: "/philosophy", label: "Philosophy" },

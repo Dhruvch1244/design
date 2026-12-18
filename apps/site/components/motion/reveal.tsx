@@ -4,7 +4,12 @@ import { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * Fades/slides/un-blurs a section in as it enters the viewport, once.
+ * Fades/slides a section in as it enters the viewport, once.
+ *
+ * Content in the first screen animates in from CSS alone on first paint;
+ * gating it on hydration hid every hero until the page's JavaScript had run
+ * (most of a second on a throttled phone). Only sections that start below
+ * the fold are held back by the observer.
  * IntersectionObserver-driven (not a scroll listener — see globals.css'
  * .reveal comment) so it costs one callback per element, not one per
  * scroll frame. `delay` staggers a group of siblings without needing a
@@ -38,35 +43,35 @@ export function Reveal({
     const node = ref.current;
     if (!node) return;
 
-    function show() {
-      node!.classList.add("reveal-in");
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
+    // The entrance itself is a CSS animation that starts on first paint, so
+    // content in the first screen never waits for JavaScript. Here we only
+    // hold back what starts below the fold: hide it now (it is off-screen,
+    // so nobody sees it go), and replay the animation when it scrolls in.
+    let armed = false;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!armed) {
+        armed = true;
         if (entry.isIntersecting) {
-          show();
           observer.disconnect();
+          return;
         }
-      },
-      // threshold is a fraction of the target's own AREA, not the
-      // viewport's — a 0.15 threshold silently never fires for an element
-      // taller than ~6-7x the viewport (a long prose page, say), because
-      // 15% of its area can never be on-screen at once. threshold:0 fires
-      // on the first pixel instead, which is what "has this scrolled into
-      // view yet" actually means regardless of the target's height.
-      { threshold: 0, rootMargin: "0px 0px -10% 0px" },
-    );
+        node.classList.add("reveal-wait");
+        return;
+      }
+      if (entry.isIntersecting) {
+        node.classList.remove("reveal-wait");
+        observer.disconnect();
+      }
+    });
     observer.observe(node);
 
-    // Safety net, confirmed necessary by direct testing: IntersectionObserver
-    // callbacks are tied to the rendering pipeline, and Chrome suspends them
-    // entirely for a backgrounded/hidden tab. Force it visible after a short
-    // delay regardless, so the reveal animation is a progressive
-    // enhancement, never a single point of failure for whether content
-    // shows up at all.
-    const fallback = setTimeout(show, 1200);
-
+    // Safety net, kept from the original version: nothing stays hidden past
+    // 1.2s even if the observer misses (Chrome suspends observers in a
+    // background tab, confirmed by hand). e2e/smoke.spec.ts checks it.
+    const fallback = setTimeout(() => {
+      node.classList.remove("reveal-wait");
+      observer.disconnect();
+    }, 1200);
     return () => {
       observer.disconnect();
       clearTimeout(fallback);
@@ -76,7 +81,7 @@ export function Reveal({
   return (
     <div
       ref={ref}
-      style={delay ? { transitionDelay: `${delay}ms` } : undefined}
+      style={delay ? { animationDelay: `${delay}ms` } : undefined}
       className={cn("reveal", className)}
     >
       {children}

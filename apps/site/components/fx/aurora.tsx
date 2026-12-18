@@ -21,9 +21,10 @@ import {
  *   section of a long page sits on a slightly different sky.
  * - Cost is capped, because this runs behind every page: it renders at a
  *   fixed fraction of CSS pixels whatever the device pixel ratio (a 3x
- *   phone at "half resolution" was still 1.3M fbm pixels a frame), at 30fps
- *   on desktop and 20fps on touch devices (the clouds move a few pixels a
- *   second, so the lower rate is invisible), with 4 fbm octaves, and only
+ *   phone at "half resolution" was still 1.3M fbm pixels a frame), at 20fps
+ *   on desktop and 15fps on touch devices (the clouds move a few pixels a
+ *   second, so the lower rate is invisible; every frame also makes the
+ *   compositor re-blur each glass panel above it), with 4 fbm octaves, and only
  *   while the tab is visible. Measured on the home page at 4x CPU throttle,
  *   phone viewport: 13fps before, see the PR for after. Reduced motion
  *   renders one still frame.
@@ -143,7 +144,7 @@ export function Aurora() {
     resize();
 
     const still = prefersReducedMotion();
-    const frameMs = 1000 / (coarse ? 20 : 30);
+    const frameMs = 1000 / (coarse ? 15 : 20);
     let lastDraw = 0;
     const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
     let scroll = 0;
