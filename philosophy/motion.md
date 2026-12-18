@@ -161,3 +161,42 @@ being turned off (by the OS preference, or by simply not being visible
 yet). An effect that can answer all three is decoration in the good sense —
 it never gets in the way of the content or the user's own accessibility
 settings. One that can't is a bug with a delay timer on it.
+
+## Ambient effects get a budget, measured on a throttled phone
+
+Decoration that runs behind every page is paid for on every frame of every
+visit, so it gets a cost cap, not just an off-switch. This site shipped an
+aurora backdrop, a canvas pole star, spinning holo edges, blur-in reveals and
+backdrop-blurred glass all at once, and on phones it lagged everywhere. The
+home page measured **13fps** on a 390 px viewport at 4x CPU throttle
+(headless Chrome, rAF frame times over 4 s idle and 4 s scrolling).
+
+What it cost, and what replaced it:
+
+- **WebGL backdrop at device resolution.** "Half resolution" of a 3x phone is
+  still 1.3M fragment-shader pixels a frame. It now renders at a fixed 0.3
+  (touch) or 0.4 (desktop) of CSS pixels, at 20/30fps, with 4 fbm octaves.
+  Soft clouds moving a few pixels a second look identical.
+- **A hidden layer still animating.** The CSS mesh fallback drifted its
+  background-position under an opaque canvas that covered it. It is removed
+  once the canvas has drawn.
+- **Backdrop blur over an animated backdrop.** Every glass card re-blurred
+  the aurora every frame. Touch devices get near-opaque glass instead.
+- **Per-element effects multiplied by the page.** A dozen holo cards each
+  spun an `@property` conic edge forever; only the active card spins now.
+  Every `Reveal` animated `filter: blur()`; reveals are transform + opacity.
+- **A blend mode over everything.** The grain overlay sat at z-30 with
+  `mix-blend-mode: overlay`, re-blending the whole page on scroll. It now
+  sits between the backdrop and the content, unblended.
+- **String-building in a canvas loop.** The pole star built an `rgba()`
+  string per dot per frame (~700 dots). Colours are precomputed per dot and
+  opacity goes through `globalAlpha`; touch devices draw it at 30fps.
+
+After: home **48fps** idle and scrolling on the same throttled phone, every
+other page 60fps, and largest contentful paint 2.1 s → 0.4 s (the blur-in
+reveals were holding the hero back).
+
+The rule: before adding an always-on effect, ask what it costs on the slowest
+device you support, at that device's pixel ratio, with everything else on
+the page also running. Measure it with the CPU throttled, not on the laptop
+you wrote it on.

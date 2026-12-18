@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import {
+  isCoarsePointer,
   cssColor,
   isLightTheme,
   onLookChange,
@@ -18,8 +19,14 @@ import {
  *   theme and every Remix voice recolour it live (onLookChange).
  * - Scroll slides the clouds and shifts the palette weighting, so each
  *   section of a long page sits on a slightly different sky.
- * - Rendered at half resolution (it is all soft gradients) and only while
- *   the tab is visible. Reduced motion renders one still frame.
+ * - Cost is capped, because this runs behind every page: it renders at a
+ *   fixed fraction of CSS pixels whatever the device pixel ratio (a 3x
+ *   phone at "half resolution" was still 1.3M fbm pixels a frame), at 30fps
+ *   on desktop and 20fps on touch devices (the clouds move a few pixels a
+ *   second, so the lower rate is invisible), with 4 fbm octaves, and only
+ *   while the tab is visible. Measured on the home page at 4x CPU throttle,
+ *   phone viewport: 13fps before, see the PR for after. Reduced motion
+ *   renders one still frame.
  * - Shader colours are sRGB display values written straight to the canvas;
  *   no colour management layer exists to wash them out.
  */
@@ -32,7 +39,7 @@ uniform vec3 uVoid;uniform vec3 uA;uniform vec3 uB;uniform vec3 uC;uniform float
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);
 return mix(mix(h(i),h(i+vec2(1,0)),u.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),u.x),u.y);}
-float fbm(vec2 p){float v=0.,a=.5;mat2 m=mat2(1.6,1.2,-1.2,1.6);for(int i=0;i<5;i++){v+=a*n(p);p=m*p;a*=.5;}return v;}
+float fbm(vec2 p){float v=0.,a=.5;mat2 m=mat2(1.6,1.2,-1.2,1.6);for(int i=0;i<4;i++){v+=a*n(p);p=m*p;a*=.5;}return v;}
 void main(){
   vec2 uv=gl_FragCoord.xy/uRes;vec2 p=(gl_FragCoord.xy-.5*uRes)/min(uRes.x,uRes.y);
   float t=uTime*.03;
@@ -125,8 +132,9 @@ export function Aurora() {
     }
     readColors();
 
+    const coarse = isCoarsePointer();
     function resize() {
-      const scale = Math.min(window.devicePixelRatio || 1, 2) * 0.5;
+      const scale = coarse ? 0.3 : 0.4;
       canvas!.width = Math.max(1, Math.round(window.innerWidth * scale));
       canvas!.height = Math.max(1, Math.round(window.innerHeight * scale));
       gl!.viewport(0, 0, canvas!.width, canvas!.height);
@@ -135,6 +143,8 @@ export function Aurora() {
     resize();
 
     const still = prefersReducedMotion();
+    const frameMs = 1000 / (coarse ? 20 : 30);
+    let lastDraw = 0;
     const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
     let scroll = 0;
     const start = performance.now();
@@ -149,10 +159,18 @@ export function Aurora() {
       gl!.uniform1f(uScroll, still ? target : scroll);
       gl!.uniform2f(uMouse, mouse.x, mouse.y);
       gl!.drawArrays(gl!.TRIANGLES, 0, 3);
-      canvas!.dataset.ready = "1";
+      if (!canvas!.dataset.ready) {
+        canvas!.dataset.ready = "1";
+        // The canvas is opaque, so the CSS mesh fallback under it would
+        // only cost paint time from here on.
+        document.documentElement.dataset.aurora = "1";
+      }
     }
     function loop(now: number) {
-      draw(now);
+      if (now - lastDraw >= frameMs) {
+        lastDraw = now;
+        draw(now);
+      }
       raf = requestAnimationFrame(loop);
     }
     function redraw() {

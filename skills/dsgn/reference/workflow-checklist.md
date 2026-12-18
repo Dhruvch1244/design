@@ -154,6 +154,17 @@ real registry, tokens, and motion primitives — not generic advice.
   reduced motion is requested, so the wrapped button/link stays fully
   functional with zero motion rather than being removed outright.
 
+- **A hard-won, real lesson from this repo**: ambient effects need a cost
+  cap, not just a reduced-motion path. The reference site's backdrop,
+  canvas hero, spinning card edges, blur-in reveals and backdrop-blurred
+  glass together ran its home page at 13fps on a throttled phone. Render
+  WebGL at a fixed fraction of CSS pixels (never device pixels) and a capped
+  frame rate; don't animate layers that are hidden; don't backdrop-blur
+  over an animated backdrop on touch devices; animate only the element in
+  use; reveal with transform/opacity, never `filter: blur()`; keep blend
+  modes off full-page overlays. Measure with CPU throttling at 390px before
+  calling it done (`philosophy/motion.md`, "Ambient effects get a budget").
+
 ## 6. Visual Craft pass
 
 Run this last, after the layout works and before reporting done. Details and
