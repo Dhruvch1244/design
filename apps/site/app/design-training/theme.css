@@ -1,0 +1,119 @@
+/*
+ * Platewise (/design-training) — the iron-poster world. Warm paper on graph
+ * paper, navy ink for text, borders and shadows, poster orange and chalk
+ * yellow. Archivo Black uppercase for headlines, Archivo for reading.
+ * 2px ink borders, 6px 6px 0 ink shadows that turn orange and grow as a
+ * card lifts up-left. Tokens on :root:has() so portals get them.
+ */
+:root:has([data-showcase="platewise"]) {
+  --void: #f6efe3;
+  --surface: #fffaf2;
+  --ink: #2d3142;
+  --ink-soft: #4a5068;
+  --ink-faint: #6e7488;
+  --rule: #2d3142;
+  --background: var(--void);
+  --foreground: var(--ink);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--surface);
+  --secondary: #ffd166;
+  --secondary-foreground: var(--ink);
+  --accent: #c4501f;
+  --accent-foreground: #fffaf2;
+  --muted: #efe6d6;
+  --muted-foreground: var(--ink-soft);
+  --destructive: #b3261e;
+  --destructive-foreground: #fffaf2;
+  --border: var(--rule);
+  --ring: #c4501f;
+  --radius-scale: 1.1;
+  --font-hanken: var(--vf-archivo);
+  color-scheme: light;
+}
+html:has([data-showcase="platewise"]),
+body:has([data-showcase="platewise"]) {
+  overflow-x: clip;
+}
+[data-showcase="platewise"] {
+  font-family: var(--vf-archivo), ui-sans-serif, sans-serif;
+  background-image: linear-gradient(to right, rgb(45 49 66 / 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(45 49 66 / 0.12) 1px, transparent 1px),
+    linear-gradient(to right, rgb(45 49 66 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(45 49 66 / 0.05) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  background-attachment: fixed;
+}
+[data-showcase="platewise"] .i-head,
+:root:has([data-showcase="platewise"]) [role="dialog"] .i-head {
+  font-family: var(--vf-archivo-black), ui-sans-serif, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+  line-height: 0.95;
+}
+[data-showcase="platewise"] .i-card {
+  border: 2px solid #2d3142;
+  border-radius: 14px;
+  background: #fffaf2;
+  box-shadow: 6px 6px 0 #2d3142;
+  transition: transform 180ms cubic-bezier(0.2, 0.9, 0.3, 1.2), box-shadow 180ms ease-out;
+}
+[data-showcase="platewise"] .i-card.i-lift:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 9px 9px 0 #c4501f;
+}
+[data-showcase="platewise"] .i-pill {
+  border: 2px solid #2d3142;
+  border-radius: 999px;
+  box-shadow: 3px 3px 0 #2d3142;
+  transition: transform 120ms ease-out, box-shadow 120ms ease-out;
+}
+[data-showcase="platewise"] .i-pill:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #2d3142;
+}
+/* Weight plates drifting up the margins: the world's backdrop. */
+[data-showcase="platewise"] .i-plate {
+  position: fixed;
+  z-index: 0;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  border: 3px solid rgb(45 49 66 / 0.18);
+  border-radius: 50%;
+  font-family: var(--font-jetbrains), monospace;
+  font-size: 12px;
+  color: rgb(45 49 66 / 0.3);
+  animation: i-rise 38s linear infinite;
+}
+[data-showcase="platewise"] .i-plate::before {
+  content: "";
+  position: absolute;
+  width: 22%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 3px solid rgb(45 49 66 / 0.18);
+}
+@keyframes i-rise {
+  from {
+    transform: translateY(20vh) rotate(0deg);
+  }
+  to {
+    transform: translateY(-120vh) rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-showcase="platewise"] .i-plate {
+    animation: none;
+  }
+  [data-showcase="platewise"] .i-card,
+  [data-showcase="platewise"] .i-pill {
+    transition: none;
+  }
+}
+@media (max-width: 1023px) {
+  [data-showcase="platewise"] .i-plate {
+    display: none;
+  }
+}

@@ -13,6 +13,10 @@ import { PoleStar } from "@/components/fx/pole-star";
 import { Holo } from "@/components/fx/holo";
 import { CRAFT_RULES } from "@/lib/craft";
 
+// Home showcase grid on lg: two wide cards, rows of three, and whatever does
+// not fill a row of three finishes as pairs of wide cards (no orphan).
+const WIDE_TAIL = [0, 4, 2][(SHOWCASE_SITES.length - 2) % 3];
+
 const PILLARS = [
   {
     title: "Physical separation",
@@ -244,9 +248,7 @@ export default function Home() {
             label="Built with dsgn, not just demoed with it"
             title="One prompt. A real app."
           >
-            {SHOWCASE_SITES.length === 1
-              ? `${SHOWCASE_SITES[0].name} — a genuine external project, installing this registry from npm like any other consumer, shipped from a single prompt to a design-focused Claude Code agent.`
-              : `${SHOWCASE_SITES.length} genuine external projects, each installing this registry from npm like any other consumer, each shipped from one prompt to a design-focused Claude Code agent.`}
+            {`${SHOWCASE_SITES.length} sites, one for every voice and world, each shipped from a single prompt to a design-focused Claude Code agent. Five are separate projects installing this registry from npm; the rest are built here from the same component source.`}
           </SectionHead>
 
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
@@ -254,7 +256,7 @@ export default function Home() {
               <Link
                 key={site.slug}
                 href={site.liveHref}
-                className={`group block min-w-0 ${i < 2 ? "lg:col-span-3" : "lg:col-span-2"} ${i === SHOWCASE_SITES.length - 1 && SHOWCASE_SITES.length % 2 ? "sm:col-span-2 lg:col-span-2" : ""}`}
+                className={`group block min-w-0 ${i < 2 || i >= SHOWCASE_SITES.length - WIDE_TAIL ? "lg:col-span-3" : "lg:col-span-2"}`}
               >
                 <Holo>
                   <Frame className="h-full overflow-hidden p-0" glow={false}>

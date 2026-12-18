@@ -1,0 +1,83 @@
+/*
+ * Grit (/design-changelog) — the brutalist-mono showcase. Pure white page,
+ * pure black ink, one yellow block, 3px borders, hard offset shadows, zero
+ * radius, mono everywhere. Tokens on :root:has() so portals get them.
+ */
+:root:has([data-showcase="grit"]) {
+  --void: #ffffff;
+  --surface: #ffffff;
+  --ink: #000000;
+  --ink-soft: #262626;
+  --ink-faint: #595959;
+  --rule: #000000;
+  --background: #ffffff;
+  --foreground: #000000;
+  --card: #ffffff;
+  --card-foreground: #000000;
+  --primary: #000000;
+  --primary-foreground: #ffffff;
+  --secondary: #ffe600;
+  --secondary-foreground: #000000;
+  --accent: #000000;
+  --accent-foreground: #ffe600;
+  --muted: #f2f2f2;
+  --muted-foreground: #262626;
+  --destructive: #d10000;
+  --destructive-foreground: #ffffff;
+  --border: #000000;
+  --ring: #000000;
+  --radius-scale: 0;
+  --font-hanken: var(--font-jetbrains);
+  --font-bebas: var(--font-jetbrains);
+  color-scheme: light;
+}
+html:has([data-showcase="grit"]),
+body:has([data-showcase="grit"]) {
+  overflow-x: clip;
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+}
+[data-showcase="grit"] {
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+}
+[data-showcase="grit"] .g-box {
+  border: 3px solid #000;
+  background: #fff;
+  box-shadow: 6px 6px 0 #000;
+}
+[data-showcase="grit"] .g-hl {
+  background: #ffe600;
+  padding: 0 0.15em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+[data-showcase="grit"] .g-btn {
+  border: 3px solid #000;
+  box-shadow: 4px 4px 0 #000;
+  transition: transform 80ms linear, box-shadow 80ms linear;
+}
+[data-showcase="grit"] .g-btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #000;
+}
+[data-showcase="grit"] .g-btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 #000;
+}
+[data-showcase="grit"] .g-marquee {
+  display: flex;
+  width: max-content;
+  animation: g-scroll 40s linear infinite;
+}
+@keyframes g-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-showcase="grit"] .g-marquee {
+    animation: none;
+  }
+  [data-showcase="grit"] .g-btn {
+    transition: none;
+  }
+}

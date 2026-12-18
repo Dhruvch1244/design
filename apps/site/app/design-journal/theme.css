@@ -1,0 +1,137 @@
+/*
+ * Lull (/design-journal) — the night-shift world. A fixed indigo-to-dusk sky,
+ * mint / moon yellow / blush accents, Fredoka sentence-case headings, Nunito
+ * at a slightly larger body size, polaroids on warm paper, large radii and
+ * soft long shadows, no hard edges. Ambient motion (twinkle, drifting moon,
+ * polaroids straightening) stops under reduced motion. Tokens on :root:has().
+ */
+:root:has([data-showcase="lull"]) {
+  --void: #211a42;
+  --surface: #30285e;
+  --ink: #ffffff;
+  --ink-soft: #e4dcfb;
+  --ink-faint: #b8aee0;
+  --rule: #4a3f86;
+  --background: #211a42;
+  --foreground: var(--ink);
+  --card: #2c2459;
+  --card-foreground: var(--ink);
+  --primary: #a8f0d1;
+  --primary-foreground: #211a42;
+  --secondary: #3a3070;
+  --secondary-foreground: var(--ink);
+  --accent: #a8f0d1;
+  --accent-foreground: #211a42;
+  --muted: #2a2256;
+  --muted-foreground: var(--ink-soft);
+  --destructive: #f2a7c3;
+  --destructive-foreground: #211a42;
+  --border: var(--rule);
+  --ring: #a8f0d1;
+  --radius-scale: 1.9;
+  --font-hanken: var(--vf-nunito);
+  --font-bebas: var(--vf-fredoka);
+  color-scheme: dark;
+}
+html:has([data-showcase="lull"]),
+body:has([data-showcase="lull"]) {
+  overflow-x: clip;
+  background: #211a42;
+}
+[data-showcase="lull"] {
+  font-family: var(--vf-nunito), ui-sans-serif, sans-serif;
+  font-size: 1.0625rem;
+  background: linear-gradient(to bottom, #211a42, #3d2f6e 55%, #6a4f8f) fixed;
+}
+[data-showcase="lull"] .l-head,
+:root:has([data-showcase="lull"]) [role="dialog"] .l-head {
+  font-family: var(--vf-fredoka), ui-rounded, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+[data-showcase="lull"] .l-glass {
+  background: rgb(44 36 89 / 0.72);
+  border: 1px solid rgb(255 255 255 / 0.08);
+  border-radius: 28px;
+  box-shadow: 0 24px 44px -18px rgb(10 6 30 / 0.65);
+}
+[data-showcase="lull"] .l-stars {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(1.5px 1.5px at 12% 18%, #fff6d8, transparent),
+    radial-gradient(1px 1px at 33% 9%, #fff6d8, transparent),
+    radial-gradient(1.5px 1.5px at 58% 22%, #fff, transparent),
+    radial-gradient(1px 1px at 72% 6%, #fff6d8, transparent),
+    radial-gradient(1px 1px at 86% 30%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 22% 42%, #fff6d8, transparent),
+    radial-gradient(1px 1px at 47% 55%, #fff, transparent),
+    radial-gradient(1px 1px at 91% 61%, #fff6d8, transparent);
+  background-size: 520px 520px;
+  animation: l-twinkle 6s ease-in-out infinite alternate;
+}
+@keyframes l-twinkle {
+  to {
+    opacity: 0.55;
+  }
+}
+[data-showcase="lull"] .l-moon {
+  position: fixed;
+  z-index: 0;
+  right: 9vw;
+  top: 12vh;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle at 35% 35%, #fff9e0, #ffe28a 60%, #e8c25a);
+  box-shadow: 0 0 60px 20px rgb(255 216 79 / 0.16), 0 0 160px 60px rgb(255 216 79 / 0.07);
+  transform: translateY(calc(var(--moon, 0) * 1px));
+}
+[data-showcase="lull"] .l-polaroid {
+  background: #fbf7ee;
+  color: #2e2660;
+  padding: 10px 10px 14px;
+  border-radius: 6px;
+  box-shadow: 0 30px 40px -20px rgb(10 6 30 / 0.7);
+  transform: rotate(var(--tilt, -3deg));
+  transition: transform 500ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+[data-showcase="lull"] .l-polaroid:hover {
+  transform: rotate(0deg) translateY(-6px);
+}
+[data-showcase="lull"] .l-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: l-blink 5s infinite;
+}
+@keyframes l-blink {
+  0%, 94%, 100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-showcase="lull"] .l-stars,
+  [data-showcase="lull"] .l-blink {
+    animation: none;
+  }
+  [data-showcase="lull"] .l-polaroid {
+    transition: none;
+  }
+  [data-showcase="lull"] .l-moon {
+    transform: none;
+  }
+}
+@media (max-width: 640px) {
+  [data-showcase="lull"] .l-moon {
+    width: 56px;
+    height: 56px;
+    top: 6vh;
+    right: 6vw;
+  }
+}

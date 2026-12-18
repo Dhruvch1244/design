@@ -14,7 +14,7 @@ import { SkillPromoBanner } from "@/components/skill-promo-banner";
 export const metadata: Metadata = {
   title: "Showcase — Dhruv Choudhary",
   description:
-    "Real, separately-built sites that install dsgn from npm like any other consumer — proof of what the registry produces in a fresh project, each one with the exact prompt that built it.",
+    "One site for every voice and world, each shipped from a single prompt — five separate projects installing dsgn from npm, seven built in-repo from the same component source, each with the exact prompt that built it.",
 };
 
 export default function ShowcasePage() {
@@ -30,13 +30,14 @@ export default function ShowcasePage() {
             Real sites, one prompt each.
           </h1>
           <p className="mt-4 max-w-2xl text-muted-foreground">
-            Every site here is a genuine external project — scaffolded fresh, installing{" "}
+            One site for every voice and world, each shipped from a single prompt to a design-focused
+            Claude Code agent. The first five are genuine external projects, scaffolded fresh and
+            installing{" "}
             <code className="rounded bg-muted px-1.5 py-0.5 text-sm">@dhruvchoudhary/dsgn</code>{" "}
-            from npm exactly like any other consumer would, not a page inside this site&apos;s
-            own component gallery. Each one shipped from a single prompt to a design-focused
-            Claude Code agent — the prompt is in the repo, verbatim, as the README and the first
-            commit message. No real company names, logos, or copy anywhere: every product, org,
-            and line of content is invented for the demo.
+            from npm like any other consumer; their prompt is the README and first commit message.
+            The other seven are built inside this repo from the same component source the CLI
+            copies, one route each, with the prompt shown below. No real company names, logos, or
+            copy anywhere: every product, org, and line of content is invented for the demo.
           </p>
         </CursorGlow>
       </Reveal>
@@ -68,7 +69,7 @@ export default function ShowcasePage() {
                   <p className="mt-3 text-sm text-muted-foreground">{site.tagline}</p>
                 </div>
                 <p className="font-mono text-[11px] uppercase tracking-[0.15em] text-accent">
-                  {site.componentCount} components installed
+                  {site.componentCount} components {site.inRepo ? "used" : "installed"}
                 </p>
                 <div className="mt-auto flex flex-wrap gap-3 pt-2">
                   <Link
@@ -83,7 +84,7 @@ export default function ShowcasePage() {
                     rel="noreferrer"
                     className="rounded-full border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted"
                   >
-                    Repo ↗
+                    {site.inRepo ? "Source ↗" : "Repo ↗"}
                   </a>
                 </div>
 
