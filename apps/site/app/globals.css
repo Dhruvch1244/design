@@ -2775,3 +2775,16 @@ li:focus-within .lesson-num {
     display: none;
   }
 }
+
+/* iOS Safari zooms the page in when a text field under 16px gets focus, and
+ * stays zoomed: the fixed nav, skip link and Remix button then float
+ * mid-screen at the wrong size. On touch screens every text field is at least
+ * 16px. Unlayered and !important so it beats text-xs/text-sm utilities and
+ * every voice and showcase theme. */
+@media (pointer: coarse) {
+  input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="file"], [type="button"], [type="submit"], [type="reset"]),
+  textarea,
+  select {
+    font-size: max(16px, 1em) !important;
+  }
+}
