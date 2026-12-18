@@ -460,7 +460,7 @@ export const COMPONENT_DEMOS: Record<string, () => React.ReactNode> = {
     <Frame>
       <div className="flex items-center gap-3">
         <Avatar>
-          <AvatarImage src="https://github.com/dhruvch1244.png" alt="Dhruv Choudhary" />
+          <AvatarImage src="/avatar.webp" alt="Dhruv Choudhary" />
           <AvatarFallback>DC</AvatarFallback>
         </Avatar>
         <Avatar>
@@ -1135,7 +1135,7 @@ export const COMPONENT_DEMOS: Record<string, () => React.ReactNode> = {
       <AvatarGroup
         max={3}
         avatars={[
-          { src: "https://github.com/dhruvch1244.png", alt: "Dhruv Choudhary", fallback: "DC" },
+          { src: "/avatar.webp", alt: "Dhruv Choudhary", fallback: "DC" },
           { fallback: "JS" },
           { fallback: "AK" },
           { fallback: "MP" },

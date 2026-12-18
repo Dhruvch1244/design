@@ -200,3 +200,37 @@ The rule: before adding an always-on effect, ask what it costs on the slowest
 device you support, at that device's pixel ratio, with everything else on
 the page also running. Measure it with the CPU throttled, not on the laptop
 you wrote it on.
+
+### Second pass: every page, measured
+
+The first pass fixed the home page; the second measured all 82 routes in the
+sitemap the same way (390 px, 4x CPU throttle, plus total blocking time and
+largest contentful paint per page), then fixed what the table showed:
+
+| Across all 82 pages (phone) | Before | After |
+|---|---|---|
+| Worst page fps (idle / scroll) | 29 / 29 | 60 / 58 |
+| Median total blocking time | 497 ms | 330 ms |
+| Worst total blocking time | 810 ms | 506 ms |
+| Median largest contentful paint | 400 ms | 252 ms |
+
+- **Hydration did work the first paint never needed.** The ⌘K palette (cmdk),
+  the Remix panel, the WebGL backdrop and the starfield were in every page's
+  hydration bundle. They are `next/dynamic` chunks now (`site-chrome.tsx`);
+  the palette keeps a pending-open flag so an early click isn't lost.
+- **Reveal hid the hero until JavaScript ran.** Content in the first screen
+  was `opacity: 0` until hydration added a class. The entrance is a CSS
+  animation now, so the first screen paints immediately; the observer only
+  holds back sections that start below the fold (with the 1.2 s safety net).
+- **Twinkling stars cost a blur per glass panel per frame.** Three
+  full-viewport layers animating opacity forced the compositor to redo every
+  backdrop blur above them: a component page measured 16 fps on desktop with
+  WebGL off, 60 with the twinkle removed.
+- **An external avatar was the slowest paint on the site.** The avatar demo
+  fetched a 460 px PNG from github.com through a redirect; it is a 4 KB
+  local WebP now.
+
+Desktop numbers from this harness are not comparable to a real machine:
+headless Chrome draws WebGL and canvas in software, so the backdrop and the
+pole star dominate there. Main-thread time is the honest desktop metric, and
+its median is 76 ms.

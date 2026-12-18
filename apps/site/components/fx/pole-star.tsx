@@ -170,7 +170,7 @@ export function PoleStar({ className }: { className?: string }) {
     readLook();
 
     // Dust sphere: Fibonacci points, each with a fixed tint and twinkle phase.
-    const N = coarse || window.innerWidth < 640 ? 320 : 760;
+    const N = coarse || window.innerWidth < 640 ? 320 : 560;
     const RING_DOTS = coarse ? 96 : 140;
     const dust: { p: V3; tint: number; tw: number; col: string }[] = [];
     for (let i = 0; i < N; i++) {
@@ -200,7 +200,8 @@ export function PoleStar({ className }: { className?: string }) {
 
     function resize() {
       const rect = canvas!.getBoundingClientRect();
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      // 1.5x is plenty for soft dots on a phone and is half the pixels of 2x.
+      dpr = Math.min(window.devicePixelRatio || 1, coarse ? 1.5 : 2);
       W = rect.width;
       H = rect.height;
       canvas!.width = Math.round(W * dpr);
@@ -438,10 +439,11 @@ export function PoleStar({ className }: { className?: string }) {
     let raf = 0;
     let visible = true;
     let last = performance.now();
-    // Touch devices draw at 30fps: the sphere turns slowly enough that the
-    // difference doesn't show, and it halves the main-thread cost.
-    const minFrame = coarse ? 1000 / 30 - 2 : 0;
+        // Idle it draws at 30fps on desktop (the turn is slow enough that it
+    // doesn't show); while it's being dragged or hovered it runs at full rate.
+    const idleFrame = 1000 / (coarse ? 24 : 30) - 2;
     function loop(now: number) {
+      const minFrame = dragging || hover >= 0 ? 0 : idleFrame;
       if (now - last < minFrame) {
         raf = requestAnimationFrame(loop);
         return;

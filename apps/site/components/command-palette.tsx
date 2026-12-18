@@ -34,7 +34,15 @@ const PAGES = [
  * Nav doesn't need to know this component exists.
  */
 export function CommandPalette() {
-  const [open, setOpen] = useState(false);
+  // This component is lazy-loaded, client-only (site-chrome.tsx). A click on
+  // the nav's search button before it arrived leaves a flag instead of being
+  // lost, and the palette starts open.
+  const [open, setOpen] = useState(() => {
+    const w = window as Window & { __cmdkPending?: boolean };
+    const pending = Boolean(w.__cmdkPending);
+    w.__cmdkPending = false;
+    return pending;
+  });
   const router = useRouter();
 
   // ⌘/Ctrl+K is shared with the showcase palettes (see
@@ -46,6 +54,7 @@ export function CommandPalette() {
 
   useEffect(() => {
     function onCustomOpen() {
+      (window as Window & { __cmdkPending?: boolean }).__cmdkPending = false;
       setOpen(true);
     }
     window.addEventListener("cmdk:open", onCustomOpen);

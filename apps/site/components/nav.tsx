@@ -10,6 +10,12 @@ import { AppearanceMenu } from "@/components/appearance-menu";
 import { SEARCH_GEOMETRY } from "@/components/icons/site";
 import { cn } from "@/lib/utils";
 
+// The palette is lazy-loaded; until it mounts, leave a flag it reads on mount.
+function openPalette() {
+  (window as Window & { __cmdkPending?: boolean }).__cmdkPending = true;
+  window.dispatchEvent(new CustomEvent("cmdk:open"));
+}
+
 const NAV_LINKS = [
   { href: "/case-studies", label: "Case Studies" },
   { href: "/components", label: "Components" },
@@ -95,7 +101,7 @@ export function Nav() {
             <button
               type="button"
               aria-label="Open command palette"
-              onClick={() => window.dispatchEvent(new CustomEvent("cmdk:open"))}
+              onClick={() => openPalette()}
               className="hidden h-8 items-center gap-1.5 rounded-full border border-border px-2.5 text-xs text-muted-foreground transition-colors duration-300 ease-fluid hover:border-accent hover:text-accent md:flex"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-3.5 w-3.5">
@@ -167,7 +173,7 @@ export function Nav() {
             aria-label="Open command palette"
             onClick={() => {
               setOpen(false);
-              window.dispatchEvent(new CustomEvent("cmdk:open"));
+              openPalette();
             }}
             className="flex h-9 items-center gap-1.5 rounded-full border border-border px-3 text-xs text-muted-foreground transition-colors duration-300 ease-fluid hover:border-accent hover:text-accent"
           >
