@@ -1,0 +1,70 @@
+/*
+ * Burrow (/design-terminal) — the terminal-phosphor world. One monospace for
+ * everything, phosphor green on green-black, amber as the only second
+ * colour, a scanline overlay as the only texture, and a steps(1) cursor as
+ * the only motion. Tokens on :root:has() so portals get them.
+ */
+:root:has([data-showcase="burrow"]) {
+  --void: #050906;
+  --surface: #0a120d;
+  --ink: #d5f7e1;
+  --ink-soft: #93c4a5;
+  --ink-faint: #6a957a;
+  --rule: #1a3a27;
+  --background: var(--void);
+  --foreground: var(--ink);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --primary: #3ddc84;
+  --primary-foreground: var(--void);
+  --secondary: #0f1c14;
+  --secondary-foreground: var(--ink);
+  --accent: #3ddc84;
+  --accent-foreground: var(--void);
+  --muted: #0d1811;
+  --muted-foreground: var(--ink-soft);
+  --destructive: #ff6b5b;
+  --destructive-foreground: var(--void);
+  --border: var(--rule);
+  --ring: #3ddc84;
+  --radius-scale: 0.15;
+  --font-hanken: var(--font-jetbrains);
+  --font-bebas: var(--font-jetbrains);
+  color-scheme: dark;
+}
+html:has([data-showcase="burrow"]),
+body:has([data-showcase="burrow"]) {
+  overflow-x: clip;
+}
+[data-showcase="burrow"] {
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+}
+[data-showcase="burrow"]::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, transparent 0 2px, rgb(0 0 0 / 0.18) 2px 3px);
+}
+[data-showcase="burrow"] .b-glow {
+  text-shadow: 0 0 10px rgb(61 220 132 / 0.45);
+}
+[data-showcase="burrow"] .b-cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  vertical-align: -0.18em;
+  background: #3ddc84;
+  animation: b-blink 1.1s steps(1) infinite;
+}
+@keyframes b-blink {
+  50% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-showcase="burrow"] .b-cursor {
+    animation: none;
+  }
+}

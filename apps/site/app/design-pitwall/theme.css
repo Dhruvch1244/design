@@ -1,0 +1,92 @@
+/*
+ * Sector (/design-pitwall) — the pit-lane world. Asphalt, signal yellow and
+ * racing red, Barlow Condensed 800 italic uppercase for anything that
+ * shouts, Barlow for reading, mono for gaps and times. Hard edges, a 4px
+ * rule down the left of the tower, a checkered strip across the top,
+ * skewed buttons that nudge right. Tokens on :root:has().
+ */
+:root:has([data-showcase="sector"]) {
+  --void: #0f1012;
+  --surface: #17181c;
+  --ink: #ffffff;
+  --ink-soft: #c2c5cc;
+  --ink-faint: #868a94;
+  --rule: #2a2d34;
+  --background: var(--void);
+  --foreground: var(--ink);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --primary: #ffd60a;
+  --primary-foreground: #0f1012;
+  --secondary: #1f2126;
+  --secondary-foreground: var(--ink);
+  --accent: #ffd60a;
+  --accent-foreground: #0f1012;
+  --muted: #141519;
+  --muted-foreground: var(--ink-soft);
+  --destructive: #ff2a3c;
+  --destructive-foreground: #ffffff;
+  --border: var(--rule);
+  --ring: #ffd60a;
+  --radius-scale: 0.1;
+  --font-hanken: var(--vf-barlow);
+  color-scheme: dark;
+}
+html:has([data-showcase="sector"]),
+body:has([data-showcase="sector"]) {
+  overflow-x: clip;
+}
+[data-showcase="sector"] {
+  font-family: var(--vf-barlow), ui-sans-serif, sans-serif;
+}
+[data-showcase="sector"] .s-head,
+:root:has([data-showcase="sector"]) [role="dialog"] .s-head {
+  font-family: var(--vf-barlow-c), ui-sans-serif, sans-serif;
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  line-height: 0.9;
+}
+[data-showcase="sector"] .s-check {
+  height: 12px;
+  background: repeating-conic-gradient(#ffffff 0 25%, #0f1012 0 50%) 0 0 / 12px 12px;
+}
+[data-showcase="sector"] .s-btn {
+  display: inline-block;
+  transform: skewX(-10deg);
+  transition: transform 140ms cubic-bezier(0.2, 0.9, 0.1, 1);
+}
+[data-showcase="sector"] .s-btn > * {
+  display: inline-block;
+  transform: skewX(10deg);
+}
+[data-showcase="sector"] .s-btn:hover {
+  transform: skewX(-10deg) translateX(4px);
+}
+[data-showcase="sector"] .s-streaks {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, transparent 0 46px, rgb(255 255 255 / 0.04) 46px 47px, transparent 47px 91px, rgb(255 214 10 / 0.06) 91px 92px);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 25%, #000 75%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 25%, #000 75%, transparent);
+}
+[data-showcase="sector"] .s-flash {
+  animation: s-flash 900ms ease-out;
+}
+@keyframes s-flash {
+  from {
+    background-color: rgb(168 85 247 / 0.35);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-showcase="sector"] .s-btn,
+  [data-showcase="sector"] .s-btn:hover {
+    transition: none;
+    transform: skewX(-10deg);
+  }
+  [data-showcase="sector"] .s-flash {
+    animation: none;
+  }
+}

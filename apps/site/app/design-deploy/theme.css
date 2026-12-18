@@ -1,0 +1,93 @@
+/*
+ * Driftline (/design-deploy) — the glass-dark-cyan showcase.
+ * Tokens sit on :root:has([data-showcase="driftline"]) rather than on the
+ * wrapper so Radix portals (Sheet, Dialog, Toast render into <body>) get them
+ * too. Held dark under both themes: the glass voice's own showcase.
+ */
+:root:has([data-showcase="driftline"]) {
+  --void: #06080d;
+  --surface: #0c1018;
+  --ink: #eef3f8;
+  --ink-soft: #a3adbf;
+  --ink-faint: #6b7489;
+  --rule: #1b2232;
+  --glass: #0f1420a8;
+  --glass-strong: #0d111be8;
+  --background: var(--void);
+  --foreground: var(--ink);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--void);
+  --secondary: #141a27;
+  --secondary-foreground: var(--ink);
+  --accent: #28e0ec;
+  --accent-foreground: #06080d;
+  --muted: #111623;
+  --muted-foreground: var(--ink-soft);
+  --destructive: #ff5470;
+  --destructive-foreground: #06080d;
+  --border: var(--rule);
+  --ring: color-mix(in srgb, #28e0ec 55%, transparent);
+  --radius-scale: 1;
+  color-scheme: dark;
+}
+html:has([data-showcase="driftline"]),
+body:has([data-showcase="driftline"]) {
+  overflow-x: clip;
+}
+
+[data-showcase="driftline"] .dl-sky {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 50% at 12% 0% in oklch, rgb(40 224 236 / 0.16), transparent 70%),
+    radial-gradient(50% 45% at 92% 10% in oklch, rgb(154 107 255 / 0.16), transparent 70%),
+    radial-gradient(70% 50% at 50% 110% in oklch, rgb(40 120 236 / 0.12), transparent 70%);
+}
+[data-showcase="driftline"] .dl-glass {
+  background: var(--glass);
+  border: 1px solid color-mix(in srgb, white 7%, transparent);
+  border-radius: 1.25rem;
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.05) inset, 0 20px 50px -24px rgb(0 0 0 / 0.7);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  backdrop-filter: blur(18px) saturate(1.3);
+}
+@media (pointer: coarse) {
+  [data-showcase="driftline"] .dl-glass {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: #0f1420f2;
+  }
+}
+[data-showcase="driftline"] .dl-display {
+  font-family: var(--font-bebas), ui-sans-serif, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 0.92;
+}
+[data-showcase="driftline"] .dl-pulse {
+  animation: dl-pulse 2.4s ease-in-out infinite;
+}
+@keyframes dl-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+[data-showcase="driftline"] .dl-bar {
+  transform-origin: bottom;
+  animation: dl-grow 900ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+@keyframes dl-grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-showcase="driftline"] .dl-pulse,
+  [data-showcase="driftline"] .dl-bar {
+    animation: none;
+  }
+}

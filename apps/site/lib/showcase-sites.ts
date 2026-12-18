@@ -15,6 +15,10 @@ export interface ShowcaseSite {
   liveHref: string;
   repoHref: string;
   screenshot: string;
+  /** Built inside this monorepo from the registry's own source (components/dsgn)
+   *  rather than as a separate repo installing from npm; repoHref then points
+   *  at its folder here. */
+  inRepo?: boolean;
   // Verbatim, no edits — the same text given to the agent that built the
   // site, byte-for-byte identical to what's in the repo's own README and
   // first commit message, with one deliberate exception: the literal local
@@ -172,5 +176,180 @@ Do not commit, push, or deploy anything — this is local-only for now, I'll rev
 **README**: write one following the pattern of \`~/workspace/dsgn-showcase-analytics\\README.md\` (skim it for structure/tone, don't copy content) — what it is, that it's fictional, how it was built (the real \`npx @dhruvchoudhary/dsgn add ...\` command list), the style voice, structure table, any local edits to installed components with real reasons.
 
 **Do not commit, push, or deploy anything** — this is local-only for now, I'll review it before any of that. When done, report back: what you built (product name, concept), which components you installed, the local dev server URL/port for review, and any real bugs or friction you hit in the actual \`dsgn\` CLI/registry while dogfooding it (distinct signal from the showcase's own quality — flag these clearly, they may need fixing upstream). Keep the final report under 400 words.`,
+  },
+  {
+    slug: "driftline",
+    name: "Driftline",
+    org: "Parallax Works",
+    tagline:
+      "A fictional edge-deploy console — live deploys, a rollout sheet with build logs, region health, and a ship dialog, in frosted glass over a dark sky.",
+    category: "Edge deploy console",
+    voice: "glass-dark-cyan",
+    componentCount: 13,
+    liveHref: "/design-deploy",
+    repoHref: "https://github.com/Dhruvch1244/design/tree/main/apps/site/components/design-deploy",
+    screenshot: "/showcase/driftline.png",
+    inRepo: true,
+    prompt: `Build a one-prompt showcase site for dsgn in the glass-dark-cyan voice: Driftline, an edge-deploy console for an invented company, Parallax Works.
+
+Where: inside the dsgn monorepo itself, as a standalone route at apps/site/app/design-deploy with its client code in apps/site/components/design-deploy (the site's own nav, footer and backdrop skip every /design-* route, so it renders as its own app). Use only the registry's own components from apps/site/components/dsgn: that folder is the source \`npx @dhruvchoudhary/dsgn add\` copies, so this is the same code a consumer installs. Scope every token under [data-showcase="driftline"] (on :root:has(...) so Radix portals get them too); nothing may leak into the rest of the site, and the site's voice switcher must not leak into this page.
+
+Concept, a hard constraint: an ORIGINAL product with an invented name, organisation and copy. Plausible content is expected; no real company names, logos, brand colours or copied marketing copy.
+
+Style: the glass-dark-cyan voice (the flagship). Read skills/dsgn/agents/glass-dark-cyan.md and philosophy/ before styling anything and follow its real rules for palette, typography, backdrop, borders and shadows, and motion; don't soften it into something safer. Bebas Neue display, Hanken body, JetBrains Mono for meta; one cyan accent used sparingly; floating blurred glass panels over a soft gradient sky (solid on touch devices, where blur is expensive).
+
+Must include: a floating glass-pill header, a 24-hour request chart drawn from plain elements, four stat tiles, Tabs between a filterable deploy list and region cards with load bars, a Sheet with rollout progress and a build log when a deploy is clicked, a Dialog to start a deploy (Select, Input, Switch) that confirms with a Toast, and a working ⌘K that focuses the filter.
+
+Verify before reporting done: tsc and lint clean, no console or page errors, rendered and looked at in headless Chrome at desktop 1440x900 and phone 390x844 with no horizontal overflow at 390px, a prefers-reduced-motion path for every animation, and a 1280x800 @2x screenshot saved to apps/site/public/showcase/driftline.png. Keep it to a single focused page that works, not a sprawling app.`,
+  },
+  {
+    slug: "grit",
+    name: "Grit",
+    org: "Four people and a VPS",
+    tagline:
+      "Release notes for a fictional sync CLI — install tabs with copy, a breaking-change notice, filterable releases, and every flag in one table. Black, white, one yellow.",
+    category: "CLI release notes",
+    voice: "brutalist-mono",
+    componentCount: 6,
+    liveHref: "/design-changelog",
+    repoHref: "https://github.com/Dhruvch1244/design/tree/main/apps/site/components/design-changelog",
+    screenshot: "/showcase/grit.png",
+    inRepo: true,
+    prompt: `Build a one-prompt showcase site for dsgn in the brutalist-mono voice: Grit, the release-notes page of an invented command-line file-sync tool.
+
+Where: inside the dsgn monorepo itself, as a standalone route at apps/site/app/design-changelog with its client code in apps/site/components/design-changelog (the site's own nav, footer and backdrop skip every /design-* route, so it renders as its own app). Use only the registry's own components from apps/site/components/dsgn: that folder is the source \`npx @dhruvchoudhary/dsgn add\` copies, so this is the same code a consumer installs. Scope every token under [data-showcase="grit"] (on :root:has(...) so Radix portals get them too); nothing may leak into the rest of the site, and the site's voice switcher must not leak into this page.
+
+Concept, a hard constraint: an ORIGINAL product with an invented name, organisation and copy. Plausible content is expected; no real company names, logos, brand colours or copied marketing copy.
+
+Style: the brutalist-mono voice. Read skills/dsgn/agents/brutalist-mono.md and philosophy/ before styling anything and follow its real rules for palette, typography, backdrop, borders and shadows, and motion; don't soften it into something safer. Pure white page, pure black ink, one loud yellow used as a block fill, mono for everything including headlines, 3px borders, zero-blur offset shadows, zero radius, fast mechanical motion only.
+
+Must include: a scrolling marquee strip, a hero with a highlighted headline, install instructions in Tabs (curl/brew/cargo) with a copy button that toasts, a breaking-changes Alert, releases in an Accordion filterable by change kind, a Table of every flag, and a plain-text email signup.
+
+Verify before reporting done: tsc and lint clean, no console or page errors, rendered and looked at in headless Chrome at desktop 1440x900 and phone 390x844 with no horizontal overflow at 390px, a prefers-reduced-motion path for every animation, and a 1280x800 @2x screenshot saved to apps/site/public/showcase/grit.png. Keep it to a single focused page that works, not a sprawling app.`,
+  },
+  {
+    slug: "burrow",
+    name: "Burrow",
+    org: "A homelab",
+    tagline:
+      "A fictional homelab monitor you drive from a prompt — hosts, live bars, a process table and a working shell with help, hosts, top, wake and clear.",
+    category: "Homelab monitor",
+    voice: "terminal-phosphor",
+    componentCount: 5,
+    liveHref: "/design-terminal",
+    repoHref: "https://github.com/Dhruvch1244/design/tree/main/apps/site/components/design-terminal",
+    screenshot: "/showcase/burrow.png",
+    inRepo: true,
+    prompt: `Build a one-prompt showcase site for dsgn in the terminal-phosphor world: Burrow, a homelab monitor for five invented machines on a home network.
+
+Where: inside the dsgn monorepo itself, as a standalone route at apps/site/app/design-terminal with its client code in apps/site/components/design-terminal (the site's own nav, footer and backdrop skip every /design-* route, so it renders as its own app). Use only the registry's own components from apps/site/components/dsgn: that folder is the source \`npx @dhruvchoudhary/dsgn add\` copies, so this is the same code a consumer installs. Scope every token under [data-showcase="burrow"] (on :root:has(...) so Radix portals get them too); nothing may leak into the rest of the site, and the site's voice switcher must not leak into this page.
+
+Concept, a hard constraint: an ORIGINAL product with an invented name, organisation and copy. Plausible content is expected; no real company names, logos, brand colours or copied marketing copy.
+
+Style: the terminal-phosphor world. Read skills/dsgn/agents/terminal-phosphor.md and philosophy/ before styling anything and follow its real rules for palette, typography, backdrop, borders and shadows, and motion; don't soften it into something safer. One monospace for everything; phosphor green on green-black with amber as the only second colour; a faint scanline overlay is the only texture; a steps(1) blinking block cursor is the only motion.
+
+Must include: a host list that selects a machine, CPU/memory/temperature drawn as block-character bars with Tooltips, a process table sorted by CPU, a real command prompt (help, hosts, uptime, top <host>, wake <host> with a Toast, clear, up-arrow history) plus clickable shortcuts, and a settings Dialog with a Switch.
+
+Verify before reporting done: tsc and lint clean, no console or page errors, rendered and looked at in headless Chrome at desktop 1440x900 and phone 390x844 with no horizontal overflow at 390px, a prefers-reduced-motion path for every animation, and a 1280x800 @2x screenshot saved to apps/site/public/showcase/burrow.png. Keep it to a single focused page that works, not a sprawling app.`,
+  },
+  {
+    slug: "streakcade",
+    name: "Streakcade",
+    org: "Insert Coin Club",
+    tagline:
+      "A fictional habit tracker played like an arcade cabinet — quests that award XP, a level bar, a high-score table and locked badges, under a striped synth sun.",
+    category: "Habit tracker",
+    voice: "arcade-synth",
+    componentCount: 8,
+    liveHref: "/design-arcade",
+    repoHref: "https://github.com/Dhruvch1244/design/tree/main/apps/site/components/design-arcade",
+    screenshot: "/showcase/streakcade.png",
+    inRepo: true,
+    prompt: `Build a one-prompt showcase site for dsgn in the arcade-synth world: Streakcade, a habit tracker where habits are quests and days are levels.
+
+Where: inside the dsgn monorepo itself, as a standalone route at apps/site/app/design-arcade with its client code in apps/site/components/design-arcade (the site's own nav, footer and backdrop skip every /design-* route, so it renders as its own app). Use only the registry's own components from apps/site/components/dsgn: that folder is the source \`npx @dhruvchoudhary/dsgn add\` copies, so this is the same code a consumer installs. Scope every token under [data-showcase="streakcade"] (on :root:has(...) so Radix portals get them too); nothing may leak into the rest of the site, and the site's voice switcher must not leak into this page.
+
+Concept, a hard constraint: an ORIGINAL product with an invented name, organisation and copy. Plausible content is expected; no real company names, logos, brand colours or copied marketing copy.
+
+Style: the arcade-synth world. Read skills/dsgn/agents/arcade-synth.md and philosophy/ before styling anything and follow its real rules for palette, typography, backdrop, borders and shadows, and motion; don't soften it into something safer. Synth purple with a magenta horizon; arcade yellow, magenta and cyan as the only accents; Press Start 2P for labels and buttons only, VT323 for numbers, a clean sans for reading; 3px borders, zero-blur magenta offset shadows, cartridge corners; scanlines on screens; a striped sun and a rolling perspective grid floor behind everything (still on phones and under reduced motion).
+
+Must include: a blinking PRESS START, today's quests as Checkboxes that add or remove XP with a Toast, an XP Progress bar and level, a New Quest Dialog (Input, difficulty Select), a high-score table, and badges with HoverCards explaining how to unlock them.
+
+Verify before reporting done: tsc and lint clean, no console or page errors, rendered and looked at in headless Chrome at desktop 1440x900 and phone 390x844 with no horizontal overflow at 390px, a prefers-reduced-motion path for every animation, and a 1280x800 @2x screenshot saved to apps/site/public/showcase/streakcade.png. Keep it to a single focused page that works, not a sprawling app.`,
+  },
+  {
+    slug: "platewise",
+    name: "Platewise",
+    org: "Chalk Hour Barbell",
+    tagline:
+      "A fictional strength-training log set like a gym wall poster — a week strip, tickable sets, a rest timer, records and a log-a-single dialog with an effort slider.",
+    category: "Strength training log",
+    voice: "iron-poster",
+    componentCount: 8,
+    liveHref: "/design-training",
+    repoHref: "https://github.com/Dhruvch1244/design/tree/main/apps/site/components/design-training",
+    screenshot: "/showcase/platewise.png",
+    inRepo: true,
+    prompt: `Build a one-prompt showcase site for dsgn in the iron-poster world: Platewise, a strength-training log for an invented barbell club.
+
+Where: inside the dsgn monorepo itself, as a standalone route at apps/site/app/design-training with its client code in apps/site/components/design-training (the site's own nav, footer and backdrop skip every /design-* route, so it renders as its own app). Use only the registry's own components from apps/site/components/dsgn: that folder is the source \`npx @dhruvchoudhary/dsgn add\` copies, so this is the same code a consumer installs. Scope every token under [data-showcase="platewise"] (on :root:has(...) so Radix portals get them too); nothing may leak into the rest of the site, and the site's voice switcher must not leak into this page.
+
+Concept, a hard constraint: an ORIGINAL product with an invented name, organisation and copy. Plausible content is expected; no real company names, logos, brand colours or copied marketing copy.
+
+Style: the iron-poster world. Read skills/dsgn/agents/iron-poster.md and philosophy/ before styling anything and follow its real rules for palette, typography, backdrop, borders and shadows, and motion; don't soften it into something safer. Warm paper on graph paper; navy ink for text, borders and shadows; poster orange and chalk yellow; Archivo Black uppercase headlines and Archivo body; 2px ink borders, 6px 6px 0 ink shadows that turn orange as cards lift up-left; weight plates drifting up the margins on wide screens.
+
+Must include: a poster headline, a working rest timer with a Progress bar, a seven-day ToggleGroup (rest days get an empty state), lift cards with Checkbox sets and a done count, a records list with NEW tags, and a Log-a-single Dialog (Inputs, an RPE Slider) that confirms with a Toast.
+
+Verify before reporting done: tsc and lint clean, no console or page errors, rendered and looked at in headless Chrome at desktop 1440x900 and phone 390x844 with no horizontal overflow at 390px, a prefers-reduced-motion path for every animation, and a 1280x800 @2x screenshot saved to apps/site/public/showcase/platewise.png. Keep it to a single focused page that works, not a sprawling app.`,
+  },
+  {
+    slug: "sector",
+    name: "Sector",
+    org: "Main build pool",
+    tagline:
+      "A fictional CI dashboard read like a race timing tower — pipelines ranked by best lap, sector colours, live runs, race-control messages and a re-run sheet.",
+    category: "CI timing tower",
+    voice: "pit-lane",
+    componentCount: 6,
+    liveHref: "/design-pitwall",
+    repoHref: "https://github.com/Dhruvch1244/design/tree/main/apps/site/components/design-pitwall",
+    screenshot: "/showcase/sector.png",
+    inRepo: true,
+    prompt: `Build a one-prompt showcase site for dsgn in the pit-lane world: Sector, a CI dashboard that reads build pipelines like a race timing tower.
+
+Where: inside the dsgn monorepo itself, as a standalone route at apps/site/app/design-pitwall with its client code in apps/site/components/design-pitwall (the site's own nav, footer and backdrop skip every /design-* route, so it renders as its own app). Use only the registry's own components from apps/site/components/dsgn: that folder is the source \`npx @dhruvchoudhary/dsgn add\` copies, so this is the same code a consumer installs. Scope every token under [data-showcase="sector"] (on :root:has(...) so Radix portals get them too); nothing may leak into the rest of the site, and the site's voice switcher must not leak into this page.
+
+Concept, a hard constraint: an ORIGINAL product with an invented name, organisation and copy. Plausible content is expected; no real company names, logos, brand colours or copied marketing copy.
+
+Style: the pit-lane world. Read skills/dsgn/agents/pit-lane.md and philosophy/ before styling anything and follow its real rules for palette, typography, backdrop, borders and shadows, and motion; don't soften it into something safer. Asphalt, signal yellow and racing red; Barlow Condensed 800 italic uppercase for anything that shouts, Barlow to read, mono for gaps and times; hard edges, a 4px rule down the leader's row, a checkered strip across the top, faint speed streaks, skewed buttons that nudge right.
+
+Must include: a Live Switch that lands a new run every few seconds (flash the row and Toast on a personal best), the tower as a table (position, pipeline, runner with a Tooltip, lint/test/build sectors coloured purple/green/yellow, best lap, gap), Tabs for a race-control message log, and a Sheet with sector bars and a re-run button.
+
+Verify before reporting done: tsc and lint clean, no console or page errors, rendered and looked at in headless Chrome at desktop 1440x900 and phone 390x844 with no horizontal overflow at 390px, a prefers-reduced-motion path for every animation, and a 1280x800 @2x screenshot saved to apps/site/public/showcase/sector.png. Keep it to a single focused page that works, not a sprawling app.`,
+  },
+  {
+    slug: "lull",
+    name: "Lull",
+    org: "A small studio",
+    tagline:
+      "A fictional bedtime journal — tonight's page in a dialog, past nights as polaroids, a week of sleep on a soft chart, a moon and a cat that watches your cursor.",
+    category: "Bedtime journal",
+    voice: "night-shift",
+    componentCount: 7,
+    liveHref: "/design-journal",
+    repoHref: "https://github.com/Dhruvch1244/design/tree/main/apps/site/components/design-journal",
+    screenshot: "/showcase/lull.png",
+    inRepo: true,
+    prompt: `Build a one-prompt showcase site for dsgn in the night-shift world: Lull, a bedtime journal and sleep log.
+
+Where: inside the dsgn monorepo itself, as a standalone route at apps/site/app/design-journal with its client code in apps/site/components/design-journal (the site's own nav, footer and backdrop skip every /design-* route, so it renders as its own app). Use only the registry's own components from apps/site/components/dsgn: that folder is the source \`npx @dhruvchoudhary/dsgn add\` copies, so this is the same code a consumer installs. Scope every token under [data-showcase="lull"] (on :root:has(...) so Radix portals get them too); nothing may leak into the rest of the site, and the site's voice switcher must not leak into this page.
+
+Concept, a hard constraint: an ORIGINAL product with an invented name, organisation and copy. Plausible content is expected; no real company names, logos, brand colours or copied marketing copy.
+
+Style: the night-shift world. Read skills/dsgn/agents/night-shift.md and philosophy/ before styling anything and follow its real rules for palette, typography, backdrop, borders and shadows, and motion; don't soften it into something safer. A fixed indigo-to-dusk sky with twinkling stars and a moon that sinks as you scroll; mint, moon yellow and blush; Fredoka sentence-case headings, Nunito at a slightly larger body size; polaroids on warm paper that straighten on hover; large radii and soft long shadows, no hard edges anywhere.
+
+Must include: a Write tonight's page Dialog (a mood ToggleGroup and a Textarea) that adds a polaroid and toasts, Tabs between the polaroid pages and a seven-night sleep chart with an average, and a small cat whose eyes follow the pointer and blink.
+
+Verify before reporting done: tsc and lint clean, no console or page errors, rendered and looked at in headless Chrome at desktop 1440x900 and phone 390x844 with no horizontal overflow at 390px, a prefers-reduced-motion path for every animation, and a 1280x800 @2x screenshot saved to apps/site/public/showcase/lull.png. Keep it to a single focused page that works, not a sprawling app.`,
   },
 ];

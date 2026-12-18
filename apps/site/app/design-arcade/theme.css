@@ -1,0 +1,148 @@
+/*
+ * Streakcade (/design-arcade) — the arcade-synth world. Synth purple with a
+ * magenta horizon, yellow / magenta / cyan as the only accents, Press Start
+ * 2P for labels and buttons only, VT323 for numbers, a clean sans for
+ * reading. 3px borders, zero-blur magenta offset shadows, cartridge corners
+ * (14px top, 6px bottom), scanlines on screens. Tokens on :root:has().
+ */
+:root:has([data-showcase="streakcade"]) {
+  --void: #170a35;
+  --surface: #221050;
+  --ink: #ffffff;
+  --ink-soft: #e3d3ff;
+  --ink-faint: #b49ee6;
+  --rule: #4a2c8a;
+  --background: var(--void);
+  --foreground: var(--ink);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --primary: #ffe14f;
+  --primary-foreground: #170a35;
+  --secondary: #2a1460;
+  --secondary-foreground: var(--ink);
+  --accent: #ffe14f;
+  --accent-foreground: #170a35;
+  --muted: #1e0d45;
+  --muted-foreground: var(--ink-soft);
+  --destructive: #ff5c7a;
+  --destructive-foreground: #170a35;
+  --border: var(--rule);
+  --ring: #7af7ff;
+  --radius-scale: 0.3;
+  color-scheme: dark;
+}
+html:has([data-showcase="streakcade"]),
+body:has([data-showcase="streakcade"]) {
+  overflow-x: clip;
+}
+[data-showcase="streakcade"] {
+  font-family: var(--font-hanken), ui-sans-serif, sans-serif;
+}
+[data-showcase="streakcade"] .a-pixel,
+:root:has([data-showcase="streakcade"]) [role="dialog"] .a-pixel {
+  font-family: var(--vf-pixel), ui-monospace, monospace;
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+[data-showcase="streakcade"] .a-num {
+  font-family: var(--vf-vt), ui-monospace, monospace;
+  line-height: 1;
+}
+[data-showcase="streakcade"] .a-cart {
+  border: 3px solid #ff4fd8;
+  border-radius: 14px 14px 6px 6px;
+  background: #221050;
+  box-shadow: 5px 5px 0 #ff4fd8;
+}
+[data-showcase="streakcade"] .a-screen {
+  position: relative;
+  border: 3px solid #0d0524;
+  border-radius: 8px;
+  background: #0d0524;
+  overflow: hidden;
+}
+[data-showcase="streakcade"] .a-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, transparent 0 2px, rgb(0 0 0 / 0.3) 2px 3px);
+}
+[data-showcase="streakcade"] .a-btn {
+  font-family: var(--vf-pixel), ui-monospace, monospace;
+  border: 3px solid #170a35;
+  border-radius: 4px;
+  box-shadow: 4px 4px 0 #ff4fd8;
+  transition: transform 60ms steps(1), box-shadow 60ms steps(1);
+}
+[data-showcase="streakcade"] .a-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 #ff4fd8;
+}
+[data-showcase="streakcade"] .a-blink {
+  animation: a-blink 1s steps(1) infinite;
+}
+@keyframes a-blink {
+  50% {
+    opacity: 0;
+  }
+}
+[data-showcase="streakcade"] .a-sky {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent 35%, rgb(255 79 216 / 0.25));
+}
+[data-showcase="streakcade"] .a-sky::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 38%;
+  width: min(46vw, 460px);
+  aspect-ratio: 1;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: linear-gradient(to bottom, #ffe14f, #ff4fd8 75%);
+  -webkit-mask: repeating-linear-gradient(to bottom, #000 0 16px, transparent 16px 22px) bottom / 100% 50% no-repeat,
+    linear-gradient(#000, #000) top / 100% 50% no-repeat;
+  mask: repeating-linear-gradient(to bottom, #000 0 16px, transparent 16px 22px) bottom / 100% 50% no-repeat,
+    linear-gradient(#000, #000) top / 100% 50% no-repeat;
+  opacity: 0.4;
+}
+[data-showcase="streakcade"] .a-sky::after {
+  content: "";
+  position: absolute;
+  top: 62%;
+  left: -50%;
+  right: -50%;
+  bottom: 0;
+  background-image: linear-gradient(to right, rgb(255 79 216 / 0.7) 2px, transparent 2px),
+    linear-gradient(to bottom, rgb(122 247 255 / 0.5) 2px, transparent 2px);
+  background-size: 80px 46px;
+  transform: perspective(320px) rotateX(64deg);
+  transform-origin: top;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 35%);
+  mask-image: linear-gradient(to bottom, transparent, #000 35%);
+  animation: a-roll 1.6s linear infinite;
+}
+@keyframes a-roll {
+  to {
+    background-position: 0 46px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-showcase="streakcade"] .a-blink,
+  [data-showcase="streakcade"] .a-sky::after {
+    animation: none;
+  }
+  [data-showcase="streakcade"] .a-btn {
+    transition: none;
+  }
+}
+/* The rolling floor repaints its layer every frame; phones keep it still. */
+@media (pointer: coarse) {
+  [data-showcase="streakcade"] .a-sky::after {
+    animation: none;
+  }
+}
